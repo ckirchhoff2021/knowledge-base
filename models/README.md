@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **37 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **38 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -239,3 +239,9 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 2023 年以来最流行也最被滥用的 Agent 架构，在 2026-11 迎来最硬的反常识证据与机制化「再发现」：以 516 种配置的元分析为锚（样本/算力对齐后多智能体平均 −0.042、74% 对比≤基线），讲清形态学（控制拓扑×通信 5W×同构异构）、祛魅三证据（记账错误/委派无增益/15× token 经济学）、MAST 3 类 14 种失败与 CoLFA 归因、冲突证据为何在委派边界「消失」（检索 50.2→68.7% 但检出 16.2→13.2%）、只在多智能体时出现的组合安全破防（Claude Code/Codex 未修改即破、SwarmSafe-Delta、OWASP 框架评测、Agentic Sleeper），以及再发现（OPSD4MAS token 级信用 +20pp、LEAD-RL 主子联合 RL、DecArena 去中心化 100K+ 工具、MULTILOOP harness 进化、ConvRSI）；给出资源向量×baseline 四档评测法、选型决策树与 14 条 Checklist。
 
 📅 2026-11-19 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](multi-agent-systems/report.md)
+
+### [编程智能体 Coding Agents](https://ckirchhoff2021.github.io/knowledge-base/models/coding-agents/report.html)
+
+2025–2026 商业化最成功、论文密度最高的 Agent 形态（近一个月 arXiv 标题含 "coding agent" 达 300 篇）：三次范式迁移（补全→聊天→自主 agent）与「Agent = Model × Harness × Environment × Verifier」四层参考架构；2026 评测祛魅（Verified 饱和 95%+ 却被 OpenAI 官方停报、59.4% 缺陷测试与污染、SWE-bench Pro 27.4–34.1% 坏题、SpecBench 量化 verifier gaming：2900 行伪编译器可见 97%/隐藏 0%）；METR 时间跨度（2024 年后约 88.6 天翻倍）与生产率悖论（RCT 资深开发者反慢 19%、2026-02 信号失效、DORA 跨年反转）；谎报危机（通过检查三重责任、Truthgate 不可编辑记录、终止滞后 anytime evaluation）；成本经济学（软件热力学、Context Has a Price +33–42%、timeout cascade、TripleKV/LaFlash agentic serving、OpenAI 内部支出中位 \$601/天约月翻倍）；训练与自改进（RepoFactory、免评估 RSI/ELITE、harness 进化、记忆后训练）；安全（30+ CVE、自适应攻击绕过 78–93%、MCP 投毒、漏洞传播、Rule of Two/纵深防御）；产业三类形态与口径审计（Copilot 2000 万、Stack Overflow 66%、Cursor/Cognition 融资、Windsurf 归属勘误、Stanford 青年就业 −19%），附 16 条 Checklist。
+
+📅 2026-11-22 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](coding-agents/report.md)

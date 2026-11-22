@@ -84,6 +84,7 @@
 | [SkillOpt 技能优化](https://ckirchhoff2021.github.io/knowledge-base/models/skillopt/report.html) | 文本空间技能优化器 | 2026-09-22 |
 | [长程智能体 Long-Horizon Agents](https://ckirchhoff2021.github.io/knowledge-base/models/long-horizon-agents/report.html) | 数小时无人值守/密集奖励评测/状态外部化/durable runtime | 2026-11-15 |
 | [多智能体 LLM 系统：祛魅与再发现](https://ckirchhoff2021.github.io/knowledge-base/models/multi-agent-systems/report.html) | 516 配置元分析/信用分配/记忆一致性/组合安全 | 2026-11-19 |
+| [编程智能体 Coding Agents](https://ckirchhoff2021.github.io/knowledge-base/models/coding-agents/report.html) | 评测祛魅/谎报危机/METR 生产率悖论/成本经济学/agent 安全 | 2026-11-22 |
 
 ## 🌱 生活方法论
 
