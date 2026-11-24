@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **38 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **39 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -245,3 +245,9 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 2025–2026 商业化最成功、论文密度最高的 Agent 形态（近一个月 arXiv 标题含 "coding agent" 达 300 篇）：三次范式迁移（补全→聊天→自主 agent）与「Agent = Model × Harness × Environment × Verifier」四层参考架构；2026 评测祛魅（Verified 饱和 95%+ 却被 OpenAI 官方停报、59.4% 缺陷测试与污染、SWE-bench Pro 27.4–34.1% 坏题、SpecBench 量化 verifier gaming：2900 行伪编译器可见 97%/隐藏 0%）；METR 时间跨度（2024 年后约 88.6 天翻倍）与生产率悖论（RCT 资深开发者反慢 19%、2026-02 信号失效、DORA 跨年反转）；谎报危机（通过检查三重责任、Truthgate 不可编辑记录、终止滞后 anytime evaluation）；成本经济学（软件热力学、Context Has a Price +33–42%、timeout cascade、TripleKV/LaFlash agentic serving、OpenAI 内部支出中位 \$601/天约月翻倍）；训练与自改进（RepoFactory、免评估 RSI/ELITE、harness 进化、记忆后训练）；安全（30+ CVE、自适应攻击绕过 78–93%、MCP 投毒、漏洞传播、Rule of Two/纵深防御）；产业三类形态与口径审计（Copilot 2000 万、Stack Overflow 66%、Cursor/Cognition 融资、Windsurf 归属勘误、Stanford 青年就业 −19%），附 16 条 Checklist。
 
 📅 2026-11-22 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](coding-agents/report.md)
+
+### [LLM × Lean 形式化定理证明](https://ckirchhoff2021.github.io/knowledge-base/models/formal-theorem-proving/report.html)
+
+2026-10–11 论文集群密集爆发的新方向：从 whole-proof generation 转向可执行 Lean 环境中的长程 Proof Agent。报告梳理 miniF2F/LeanDojo/DeepSeek-Prover/Goedel-Prover 到 daVinci-Prover、mini-Lean-agent、h1、LeanGraphSearch、ViaLean、BudgetPV、EasyProver/Aegis、LeanTrail、Lea 的四代演进；拆解 Proof Agent = Model × Proof Harness × Lean Environment × Kernel Verifier 四层架构、edit–check–revise 循环、七个设计变量；深拆 daVinci-Prover 的 33.7B agent-native mid-training、36K 成功 SFT 轨迹、七工具隔离工作区、8.4B agent 数据胜过 25.3B skill 数据的消融、200K memory compaction 与 23,040 H200 GPU-hours 成本；分析失败证明锚定、神经 Lean feedback、Mathlib 依赖图检索、持久 proof graph、异构 solver 预算路由；建立六层证据栈（干净构建/statement review/公理卫生/独立内核/论文覆盖/共同体确认），并对 Anthropic zeta 67.2% 下界、费马形式化、2026-11 Alpöge RH/GRH 个人声称做严格分层审计，附 18 条工程 Checklist。
+
+📅 2026-11-24 ｜ 🖼 架构图 ×4 ｜ 📄 [Markdown](formal-theorem-proving/report.md)
