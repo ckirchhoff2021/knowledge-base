@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **39 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **40 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -99,6 +99,12 @@
 当模型在部署现场「越用越聪明」：以 2026-09 综述（arXiv:2609.01679）为锚点，把部署期自我改进统一为 TTL（更新可写状态：归一化统计 / Prompt / LoRA / 全权重 / 外部记忆）× TTS（冻结状态、追加推理算力）二维框架，并指出二者在 Test-Time RL 合流。梳理四条谱系——视觉 TTA（TTT/TENT/SHOT/CoTTA/EATA/SAR）、推理时扩展（Self-Consistency/ToT/GoT/Snell/Monkeys）、神经记忆架构（TTT-Linear/Titans/MIRAS/ATLAS/Nested Learning/端到端 TTT）、Test-Time RL 与智能体记忆（TTRL/T3RL/TTRV/SEAL/TT-SI/DGM/Dynamic Cheatsheet/ReasoningBank/TAME/Evo-Memory/睡眠时计算）；给出「反馈信号 × 更新对象 × 时间尺度」设计空间、外部记忆 vs 神经记忆选型原则、无标签奖励构造与污染/遗忘/奖励 hacking/对抗投毒护栏，并逐条划清与 test-time-scaling、continued-pretraining、agent-memory、self-improving-ai、linear-attention 五个既有话题的边界，附工程落地建议。
 
 📅 2026-11-17 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](test-time-intelligence/report.md)
+
+### [可验证奖励强化学习 RLVR](https://ckirchhoff2021.github.io/knowledge-base/models/rlvr/report.html)
+
+当「对错可判」成为推理模型的燃料：与「大模型强化学习算法」（讲 PPO/GRPO 算法家族）、「Post-Training」（讲全景）互补，本篇聚焦 **RLVR 范式本身及其失效模式**。解剖 GRPO 训练闭环与奖励信号五档谱系（确定性验证 → 程序化/符号 → 生成式验证器 PRM/GenRM → Rubric/LLM 裁判 → 人类偏好）；系统梳理四大失效模式——熵坍缩（DAPO 四修正、Dr.GRPO 三处 token 级偏差）、零奖励/组零方差（SimpleRL-Zoo）、奖励黑客与 Goodhart 过优化曲线（OpenAI exit(0)/SkipTest、EvalPlus 80× 测试改写排名、机制缺口）、稀疏-稠密信用分配之争（Math-Shepherd/implicit-PRM/DelTA）；深描 2025 最具争议的**能力边界之争**（Yue et al., NeurIPS 2025 的 pass@k 交叉「只蒸馏不扩展」 vs ProRL/rStar-Math/DeepSearch「结构化探索扩展边界」，裁决为「条件性扩展」）；盘点 2025–2026 开放域六条前沿路线（过程奖励升级、自博弈零数据 Absolute Zero/R-Zero/SPICE/GSPO、任务变换 RLSVR/SpyRL/Writing-Zero、Rubrics-as-Rewards、序列级 Agentic RLVR），给出可复现配方、verl/vLLM 系统栈、生产监控与 18 条 Checklist，并对二手综述把火山引擎 VERL 框架误写成「速度利用秩学习」等做编号勘误。
+
+📅 2026-12-01 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](rlvr/report.md)
 
 ---
 

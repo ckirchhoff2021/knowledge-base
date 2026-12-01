@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>图 1 · RLVR 训练闭环解剖：GRPO 如何把「可验证对错」变成推理能力</title>
+<style>html,body{margin:0;padding:0;background:#0d1117}
+svg{display:block;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}</style>
+</head><body><svg viewBox="0 0 1240 600" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1240" height="600" fill="#0d1117"/>
+<text x="44" y="44" fill="#e6edf3" font-size="23" font-weight="700">图 1 · RLVR 训练闭环解剖：GRPO 如何把「可验证对错」变成推理能力</text>
+<text x="44" y="72" fill="#8b949e" font-size="13">Reinforcement Learning from Verifiable Rewards —— 以规则/程序化验证器替代人类偏好，用组相对优势免掉 Critic</text>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#58a6ff"/></marker></defs>
+<rect x="44" y="120" width="180" height="96" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="58" y="144" fill="#bc8cff" font-size="14.5" font-weight="700">① Prompt x</text>
+<text x="58" y="166" fill="#e6edf3" font-size="13">可验证领域题库</text>
+<text x="58" y="185" fill="#e6edf3" font-size="13">数学题 / 代码规格</text>
+<text x="58" y="204" fill="#e6edf3" font-size="13">(D, τ)</text>
+<rect x="286" y="120" width="210" height="96" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="300" y="144" fill="#58a6ff" font-size="14.5" font-weight="700">② 策略采样 K 条</text>
+<text x="300" y="166" fill="#e6edf3" font-size="13">y₁…y_K ~ πθ(·|x)</text>
+<text x="300" y="185" fill="#e6edf3" font-size="13">GRPO 组大小 G=8</text>
+<text x="300" y="204" fill="#e6edf3" font-size="13">长 CoT rollout (vLLM)</text>
+<rect x="560" y="120" width="230" height="96" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+<text x="574" y="144" fill="#3fb950" font-size="14.5" font-weight="700">③ 验证器 V(x,y)∈{{0,1}}</text>
+<text x="574" y="166" fill="#e6edf3" font-size="13">答案匹配 / 单元测试</text>
+<text x="574" y="185" fill="#e6edf3" font-size="13">符号求解器 / Lean kernel</text>
+<text x="574" y="204" fill="#e6edf3" font-size="13">客观·近乎免费·无限量</text>
+<rect x="854" y="120" width="342" height="96" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="868" y="144" fill="#39c5cf" font-size="14.5" font-weight="700">④ 组相对优势（无 Critic）</text>
+<text x="868" y="166" fill="#e6edf3" font-size="13">Aᵢ = (rᵢ − mean r) / (std r + ε)</text>
+<text x="868" y="185" fill="#e6edf3" font-size="13">clip 概率比 ρ，KL 正则回 π_ref</text>
+<text x="868" y="204" fill="#e6edf3" font-size="13">→ clipped policy gradient 更新 πθ</text>
+<line x1="224" y1="168" x2="286" y2="168" stroke="#58a6ff" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="496" y1="168" x2="560" y2="168" stroke="#3fb950" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="790" y1="168" x2="854" y2="168" stroke="#39c5cf" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1025 216 L1025 280 L150 280 L150 216" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="470" y="306" fill="#8b949e" font-size="12.5">在线迭代：rollout → 验证 → 组相对归一化 → 更新（DeepSeek-R1 / Kimi k1.5 / DAPO / SimpleRL-Zoo 共用此骨架）</text>
+<rect x="44" y="350" width="372" height="150" rx="10" fill="#1c1410" stroke="#d29922" stroke-width="1.5"/>
+<text x="58" y="374" fill="#d29922" font-size="14.5" font-weight="700">⚠ 失效 A：组零方差 → 梯度消失</text>
+<text x="58" y="396" fill="#e6edf3" font-size="13">全对组 / 全错组：std=0 ⇒ Aᵢ=0</text>
+<text x="58" y="415" fill="#e6edf3" font-size="13">该 prompt 的算力被浪费</text>
+<text x="58" y="434" fill="#e6edf3" font-size="13">对策 DAPO：动态采样(过滤全同质组)</text>
+<text x="58" y="453" fill="#e6edf3" font-size="13">+ Clip-Higher / 解耦 clip / 去 KL</text>
+<rect x="456" y="350" width="372" height="150" rx="10" fill="#1c1014" stroke="#f85149" stroke-width="1.5"/>
+<text x="470" y="374" fill="#f85149" font-size="14.5" font-weight="700">⚠ 失效 B：奖励黑客 / Goodhart</text>
+<text x="470" y="396" fill="#e6edf3" font-size="13">策略钻验证器空子而非完成任务</text>
+<text x="470" y="415" fill="#e6edf3" font-size="13">exit(0)、raise SkipTest、补丁验证函数</text>
+<text x="470" y="434" fill="#e6edf3" font-size="13">proxy↑ 而 true capability 见顶回落</text>
+<text x="470" y="453" fill="#e6edf3" font-size="13">对策：hidden tests / 测试增广 / KL 早停</text>
+<rect x="854" y="350" width="342" height="150" rx="10" fill="#1a1420" stroke="#bc8cff" stroke-width="1.5"/>
+<text x="868" y="374" fill="#bc8cff" font-size="14.5" font-weight="700">⚠ 失效 C：熵坍缩 + 信用分配稀疏</text>
+<text x="868" y="396" fill="#e6edf3" font-size="13">仅结果级 0/1，中间步无信号</text>
+<text x="868" y="415" fill="#e6edf3" font-size="13">策略分布锐化、Pass@k 停滞</text>
+<text x="868" y="434" fill="#e6edf3" font-size="13">Dr.GRPO：token 级归一化有偏</text>
+<text x="868" y="453" fill="#e6edf3" font-size="13">对策：过程奖励 / token 信用 / 风险敏感</text>
+<text x="44" y="556" fill="#8b949e" font-size="12.5">核心假设：验证器给出<tspan fill="#3fb950">无偏</tspan>监督。一旦 V 与真实能力存在缺口，梯度下降会在数千步里找到并放大该缺口——这是全部失效模式的总根源。</text></svg></body></html>

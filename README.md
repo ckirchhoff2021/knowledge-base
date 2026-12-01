@@ -52,6 +52,7 @@
 | [当 AI 改写自己：WSP × RSI](https://ckirchhoff2021.github.io/knowledge-base/models/self-improving-ai/report.html) | 权重空间编程 / 递归自我改进双循环 | 2026-11-10 |
 | [隐式思维链 Latent CoT](https://ckirchhoff2021.github.io/knowledge-base/models/latent-cot/report.html) | 推理撤回隐空间 / Coconut / 混合推理 | 2026-11-11 |
 | [测试时智能 TTI](https://ckirchhoff2021.github.io/knowledge-base/models/test-time-intelligence/report.html) | 部署期反馈驱动状态更新 / TTL×TTS / Test-Time RL / 神经记忆 | 2026-11-17 |
+| [可验证奖励强化学习 RLVR](https://ckirchhoff2021.github.io/knowledge-base/models/rlvr/report.html) | 奖励信号谱系/熵坍缩与零方差/奖励黑客 Goodhart/PRM 信用分配/能力边界之争/开放域自博弈与任务变换 | 2026-12-01 |
 
 **Jev 决策模型**
 

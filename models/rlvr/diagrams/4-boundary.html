@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>图 4 · 能力边界之争：RLVR 究竟「教会新技能」还是「榨取旧潜能」？</title>
+<style>html,body{margin:0;padding:0;background:#0d1117}svg{display:block;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}</style>
+</head><body><svg viewBox="0 0 1240 610" xmlns="http://www.w3.org/2000/svg">
+<rect width="1240" height="610" fill="#0d1117"/>
+<text x="44" y="44" fill="#e6edf3" font-size="23" font-weight="700">图 4 · 能力边界之争：RLVR 究竟「教会新技能」还是「榨取旧潜能」？</text>
+<text x="44" y="72" fill="#8b949e" font-size="13">2025 最具争议、也最影响资源投入判断的一问；两派都有一手实证，结论正在收敛为「取决于探索结构」</text><rect x="44" y="104" width="372" height="250" rx="10" fill="#1c1410" stroke="#d29922" stroke-width="1.5"/>
+<text x="58" y="128" fill="#d29922" font-size="14.5" font-weight="700">观点 A：RLVR 只「激发/蒸馏」，不扩展边界</text>
+<text x="58" y="151" fill="#e6edf3" font-size="12.6">Yue et al., NeurIPS 2025 (2504.13837)</text>
+<text x="58" y="170" fill="#e6edf3" font-size="12.6">• 小 k：RLVR 模型 Pass@1 显著更高</text>
+<text x="58" y="189" fill="#e6edf3" font-size="12.6">• 大 k：base 模型 Pass@k 反超 RLVR</text>
+<text x="58" y="208" fill="#e6edf3" font-size="12.6">• coverage/perplexity：RLVR 的推理路径</text>
+<text x="58" y="227" fill="#e6edf3" font-size="12.6">   已落在 base 采样分布之内</text>
+<text x="58" y="246" fill="#e6edf3" font-size="12.6">• 边界随训练推进往往收窄</text>
+<text x="58" y="265" fill="#e6edf3" font-size="12.6">• 6 种主流 RLVR 算法表现相近、远未榨干 base</text>
+<text x="58" y="284" fill="#e6edf3" font-size="12.6">• 唯有蒸馏从教师引入真正新的推理模式</text>
+<text x="58" y="303" fill="#e6edf3" font-size="12.6">结论：当前 RLVR ≈ 提升采样效率的重参数化</text>
+<rect x="824" y="104" width="372" height="250" rx="10" fill="#101a14" stroke="#3fb950" stroke-width="1.5"/>
+<text x="838" y="128" fill="#3fb950" font-size="14.5" font-weight="700">观点 B：结构化探索可真正扩展边界</text>
+<text x="838" y="151" fill="#e6edf3" font-size="12.6">ProRL (2505.24864)：长程 RL 扩展推理边界</text>
+<text x="838" y="170" fill="#e6edf3" font-size="12.6">rStar-Math (2501.04519)：小模型 + MCTS</text>
+<text x="838" y="189" fill="#e6edf3" font-size="12.6">   自演化深思考，达 OpenAI o1 级数学</text>
+<text x="838" y="208" fill="#e6edf3" font-size="12.6">DeepSearch：把 MCTS 放进训练(非仅推理)</text>
+<text x="838" y="227" fill="#e6edf3" font-size="12.6">   用更少 GPU 小时突破随机采样瓶颈</text>
+<text x="838" y="246" fill="#e6edf3" font-size="12.6">R1 的 aha moment / 自验证行为涌现</text>
+<text x="838" y="265" fill="#e6edf3" font-size="12.6">Absolute Zero / R-Zero：零数据自博弈</text>
+<text x="838" y="284" fill="#e6edf3" font-size="12.6">结论：带搜索/自博弈/多轮交互的 RL 能发现新策略</text>
+<rect x="452" y="104" width="336" height="250" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="468" y="128" fill="#58a6ff" font-size="14" font-weight="700">关键实证：Pass@k 交叉</text>
+<line x1="496" y1="314" x2="752" y2="314" stroke="#8b949e" stroke-width="1.5"/>
+<line x1="496" y1="314" x2="496" y2="154" stroke="#8b949e" stroke-width="1.5"/>
+<path d="M508,172 C556,158 616,236 752,228" fill="none" stroke="#d29922" stroke-width="2.5"/>
+<path d="M508,284 C576,270 646,218 752,148" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+<circle cx="646" cy="228" r="4" fill="#f85149"/>
+<text x="654" y="222" fill="#f85149" font-size="11.5">交叉点</text>
+<text x="746" y="332" fill="#8b949e" font-size="11" text-anchor="end">k（采样数）→</text>
+<text x="466" y="164" fill="#8b949e" font-size="11">Pass@k</text>
+<rect x="602" y="164" width="12" height="4" fill="#d29922"/><text x="620" y="170" fill="#e6edf3" font-size="11.5">RLVR</text>
+<rect x="672" y="164" width="12" height="4" fill="#3fb950"/><text x="690" y="170" fill="#e6edf3" font-size="11.5">base</text>
+<rect x="44" y="384" width="1152" height="196" rx="10" fill="#101820" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="58" y="408" fill="#58a6ff" font-size="14.5" font-weight="700">裁决与可操作判据（截至 2026-11，证据更支持「条件性扩展」）</text>
+<text x="58" y="431" fill="#e6edf3" font-size="13">1. 朴素结果级 RLVR（GRPO + 0/1 奖励）主要把 base 已有的潜在能力「激发 + 提效」，难以稳定产生全新推理模式——边界派的核心观察成立。</text>
+<text x="58" y="450" fill="#e6edf3" font-size="13">2. 能否真正扩展，取决于探索结构：训练期 MCTS / 自博弈命题-求解 / 多轮 agent-环境交互 / 长程持续 RL，能触及随机采样到不了的轨迹（ProRL、rStar-Math、DeepSearch）。</text>
+<text x="58" y="469" fill="#e6edf3" font-size="13">3. 蒸馏与 RL 互补而非互斥：蒸馏注入新模式（扩边界），RLVR 把模式磨利、提采样效率与 Pass@1；前沿配方多为「蒸馏冷启动 + 长程 RL」。</text>
+<text x="58" y="488" fill="#e6edf3" font-size="13">4. 评测必须同时报 Pass@1 与大 k Pass@k、coverage/perplexity、以及分布外难题，单看 Pass@1 会把「变尖」误读成「变强」。</text>
+<text x="58" y="507" fill="#e6edf3" font-size="13">5. 开放问题：扩展是「真新能力」还是「更会检索 base 潜空间」仍缺统一的内部表征判据；复杂网络/参数动力学分析是活跃方向。</text></svg></body></html>
