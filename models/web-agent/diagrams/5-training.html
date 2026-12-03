@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>图 5 · 浏览器智能体能力供给四阶段与多轮 RL</title>
+<style>html,body{margin:0;padding:0;background:#0d1117}
+svg{display:block;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}</style>
+</head><body><svg viewBox="0 0 1240 580" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1240" height="580" fill="#0d1117"/>
+<text x="40" y="40" fill="#e6edf3" font-size="22" font-weight="700">图 5 · 浏览器智能体能力供给四阶段与多轮 RL</text>
+<text x="40" y="66" fill="#8b949e" font-size="12.5">接地预训练 → SFT → 端到端多轮 RL → 测试时扩展；RL 是 2025 后开源追平专有的关键，但泛化边界正在被重新审计</text>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#58a6ff"/></marker></defs>
+<rect x="40" y="96" width="266" height="158" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+<text x="53" y="119" fill="#39c5cf" font-size="13.5" font-weight="700">① GUI 接地预训练</text>
+<text x="53" y="138.0" fill="#e6edf3" font-size="11.8">大规模截图 / 元素数据</text>
+<text x="53" y="155.5" fill="#e6edf3" font-size="11.8">统一动作空间</text>
+<text x="53" y="173.0" fill="#e6edf3" font-size="11.8">涨：看得准、点得对</text>
+<text x="53" y="190.5" fill="#e6edf3" font-size="11.8">SeeClick / ScreenAI / OS-ATLAS</text>
+<rect x="338" y="96" width="266" height="158" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="351" y="119" fill="#58a6ff" font-size="13.5" font-weight="700">② SFT 轨迹模仿</text>
+<text x="351" y="138.0" fill="#e6edf3" font-size="11.8">专家演示冷启动</text>
+<text x="351" y="155.5" fill="#e6edf3" font-size="11.8">涨：格式与基本流程</text>
+<text x="351" y="173.0" fill="#e6edf3" font-size="11.8">瓶颈：复合误差、探索不足</text>
+<text x="351" y="190.5" fill="#e6edf3" font-size="11.8">AutoGLM / UI-TARS</text>
+<rect x="636" y="96" width="266" height="158" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+<text x="649" y="119" fill="#3fb950" font-size="13.5" font-weight="700">③ 端到端多轮 RL</text>
+<text x="649" y="138.0" fill="#e6edf3" font-size="11.8">二值结果奖励</text>
+<text x="649" y="155.5" fill="#e6edf3" font-size="11.8">在线与环境交互</text>
+<text x="649" y="173.0" fill="#e6edf3" font-size="11.8">涨：决策与长程完成</text>
+<text x="649" y="190.5" fill="#e6edf3" font-size="11.8">WebRL / WebAgent-R1 / WebSailor</text>
+<rect x="934" y="96" width="266" height="158" rx="10" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+<text x="947" y="119" fill="#bc8cff" font-size="13.5" font-weight="700">④ 测试时扩展</text>
+<text x="947" y="138.0" fill="#e6edf3" font-size="11.8">思考提示 / 多采样</text>
+<text x="947" y="155.5" fill="#e6edf3" font-size="11.8">增加交互步数</text>
+<text x="947" y="173.0" fill="#e6edf3" font-size="11.8">涨：难题成功率</text>
+<text x="947" y="190.5" fill="#e6edf3" font-size="11.8">瓶颈：成本与边际递减</text>
+<line x1="306" y1="175" x2="336" y2="175" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="604" y1="175" x2="634" y2="175" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="902" y1="175" x2="932" y2="175" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="280" width="560" height="150" rx="10" fill="#101d14" stroke="#3fb950" stroke-width="1.5"/>
+<text x="53" y="303" fill="#3fb950" font-size="13.5" font-weight="700">开源模型经 RL 后的实测跃迁（WebArena-Lite）</text>
+<text x="53" y="322.0" fill="#e6edf3" font-size="12">WebRL：Llama-3.1-8B  4.8% → 42.4%（超 GPT-4-Turbo 17.6%）</text>
+<text x="53" y="339.5" fill="#e6edf3" font-size="12">WebRL：GLM-4-9B  6.1% → 43%</text>
+<text x="53" y="357.0" fill="#e6edf3" font-size="12">WebAgent-R1：Qwen2.5-3B 6.1% → 33.9%；Llama-3.1-8B 8.5% → 44.8%</text>
+<text x="53" y="374.5" fill="#e6edf3" font-size="12">（论文称超 OpenAI o3；小模型 + 多轮 RL 可逼近专有模型）</text>
+<rect x="636" y="280" width="564" height="150" rx="10" fill="#1c1410" stroke="#d29922" stroke-width="1.5"/>
+<text x="649" y="303" fill="#d29922" font-size="13.5" font-weight="700">多轮 RL 的三大难题与对策</text>
+<text x="649" y="322.0" fill="#e6edf3" font-size="12">稀疏二值奖励 / 训练任务稀缺 / 在线策略漂移</text>
+<text x="649" y="339.5" fill="#e6edf3" font-size="12">课程：WebRL 自演化课程，从失败尝试生成新任务</text>
+<text x="649" y="357.0" fill="#e6edf3" font-size="12">稠密化：Agent Q 用 MCTS + 自我批评给步级偏好（DPO）</text>
+<text x="649" y="374.5" fill="#e6edf3" font-size="12">探索与算法：DUPO 重复采样（WebSailor）、异步多轮 rollout（WebAgent-R1）</text>
+<rect x="40" y="456" width="1160" height="86" rx="10" fill="#101820" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="53" y="479" fill="#58a6ff" font-size="13.5" font-weight="700">边界提醒（与图 4 呼应）</text>
+<text x="53" y="498.0" fill="#e6edf3" font-size="12.5">上述增益主要在「训练过的自托管环境」测得；2026 泛化审计显示 RL 增益随上下文距离单调衰减至 ~0，</text>
+<text x="53" y="515.5" fill="#e6edf3" font-size="12.5">且 WebArena-Lite 存在评分器假阴性——能力提升真实但被特定基准放大，须以隐藏环境 + 人工复核重新丈量。</text></svg></body></html>

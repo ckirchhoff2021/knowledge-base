@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>图 1 · 浏览器智能体的「感知—规划—行动」闭环</title>
+<style>html,body{margin:0;padding:0;background:#0d1117}
+svg{display:block;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}</style>
+</head><body><svg viewBox="0 0 1240 600" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1240" height="600" fill="#0d1117"/>
+<text x="40" y="40" fill="#e6edf3" font-size="22" font-weight="700">图 1 · 浏览器智能体的「感知—规划—行动」闭环</text>
+<text x="40" y="66" fill="#8b949e" font-size="12.5">Web Agent = LLM 大脑 × 浏览器执行环境；两条感知路线汇入同一执行层，闭环的延迟/成本/接地误差决定经济性与可靠性</text>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#58a6ff"/></marker></defs>
+<rect x="40" y="150" width="218" height="132" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+<text x="53" y="173" fill="#39c5cf" font-size="14" font-weight="700">① 观察 Observation</text>
+<text x="53" y="194" fill="#e6edf3" font-size="12.5">浏览器当前状态</text>
+<text x="53" y="212" fill="#e6edf3" font-size="12.5"></text>
+<text x="53" y="230" fill="#e6edf3" font-size="12.5">路线A：DOM / 可访问性树</text>
+<text x="53" y="248" fill="#e6edf3" font-size="12.5">路线B：截图 + VLM</text>
+<text x="53" y="266" fill="#e6edf3" font-size="12.5">（部分可观测）</text>
+<rect x="330" y="150" width="232" height="132" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="343" y="173" fill="#58a6ff" font-size="14" font-weight="700">② 规划 / 推理</text>
+<text x="343" y="194" fill="#e6edf3" font-size="12.5">LLM：理解任务与页面</text>
+<text x="343" y="212" fill="#e6edf3" font-size="12.5">ReAct / 树搜索 / 反思</text>
+<text x="343" y="230" fill="#e6edf3" font-size="12.5">元素接地 grounding</text>
+<text x="343" y="248" fill="#e6edf3" font-size="12.5">决定下一步动作</text>
+<rect x="614" y="150" width="218" height="132" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+<text x="627" y="173" fill="#3fb950" font-size="14" font-weight="700">③ 行动 Action</text>
+<text x="627" y="194" fill="#e6edf3" font-size="12.5">click / type / scroll</text>
+<text x="627" y="212" fill="#e6edf3" font-size="12.5">goto / tab / key</text>
+<text x="627" y="230" fill="#e6edf3" font-size="12.5"></text>
+<text x="627" y="248" fill="#e6edf3" font-size="12.5">经 CDP / Playwright</text>
+<text x="627" y="266" fill="#e6edf3" font-size="12.5">驱动真实 Chrome</text>
+<rect x="884" y="150" width="316" height="132" rx="10" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+<text x="897" y="173" fill="#bc8cff" font-size="14" font-weight="700">④ 浏览器环境</text>
+<text x="897" y="194" fill="#e6edf3" font-size="12.5">页面跳转 / DOM 变更 / 弹窗</text>
+<text x="897" y="212" fill="#e6edf3" font-size="12.5">登录态 · 验证码 · 网络</text>
+<text x="897" y="230" fill="#e6edf3" font-size="12.5">任务完成由状态/答案判定</text>
+<text x="897" y="248" fill="#e6edf3" font-size="12.5">→ 回到 ①，形成闭环</text>
+<line x1="258" y1="216" x2="330" y2="216" stroke="#58a6ff" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="562" y1="216" x2="614" y2="216" stroke="#3fb950" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="832" y1="216" x2="884" y2="216" stroke="#bc8cff" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1042 282 L1042 360 L149 360 L149 282" fill="none" stroke="#d29922" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="430" y="350" fill="#d29922" font-size="12.5">循环直至任务完成或触达步数/时间预算；每多一步都多一次误差累积（compounding error）</text>
+<rect x="40" y="404" width="372" height="150" rx="10" fill="#101820" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="53" y="427" fill="#58a6ff" font-size="14" font-weight="700">闭环经济学（每转一圈）</text>
+<text x="53" y="448" fill="#e6edf3" font-size="12.5">结构化：&lt;1s / 步、文本 token 便宜</text>
+<text x="53" y="466" fill="#e6edf3" font-size="12.5">视觉：2–5s / 步、截图 token 贵</text>
+<text x="53" y="484" fill="#e6edf3" font-size="12.5">→ 圈数 × 单圈成本 = 任务总成本</text>
+<text x="53" y="502" fill="#e6edf3" font-size="12.5">开源中间层把单任务压到美分级</text>
+<rect x="452" y="404" width="372" height="150" rx="10" fill="#1c1410" stroke="#d29922" stroke-width="1.5"/>
+<text x="465" y="427" fill="#d29922" font-size="14" font-weight="700">生产环境头号失败</text>
+<text x="465" y="448" fill="#e6edf3" font-size="12.5">认证 / 登录态中途过期</text>
+<text x="465" y="466" fill="#e6edf3" font-size="12.5">MFA 弹出无恢复路径</text>
+<text x="465" y="484" fill="#e6edf3" font-size="12.5">IP 变更触发封号</text>
+<text x="465" y="502" fill="#e6edf3" font-size="12.5">反爬返回假数据（绿光失败）</text>
+<rect x="884" y="404" width="316" height="150" rx="10" fill="#1c1014" stroke="#f85149" stroke-width="1.5"/>
+<text x="897" y="427" fill="#f85149" font-size="14" font-weight="700">安全：不可信网页内容</text>
+<text x="897" y="448" fill="#e6edf3" font-size="12.5">间接提示注入污染决策</text>
+<text x="897" y="466" fill="#e6edf3" font-size="12.5">诱导动作 / 数据外泄 / RCE</text>
+<text x="897" y="484" fill="#e6edf3" font-size="12.5">敏感动作须人工确认</text>
+<text x="897" y="502" fill="#e6edf3" font-size="12.5">浏览器是 Agent 最大攻击面</text></svg></body></html>

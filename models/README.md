@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **40 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **41 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -257,3 +257,9 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 2026-10–11 论文集群密集爆发的新方向：从 whole-proof generation 转向可执行 Lean 环境中的长程 Proof Agent。报告梳理 miniF2F/LeanDojo/DeepSeek-Prover/Goedel-Prover 到 daVinci-Prover、mini-Lean-agent、h1、LeanGraphSearch、ViaLean、BudgetPV、EasyProver/Aegis、LeanTrail、Lea 的四代演进；拆解 Proof Agent = Model × Proof Harness × Lean Environment × Kernel Verifier 四层架构、edit–check–revise 循环、七个设计变量；深拆 daVinci-Prover 的 33.7B agent-native mid-training、36K 成功 SFT 轨迹、七工具隔离工作区、8.4B agent 数据胜过 25.3B skill 数据的消融、200K memory compaction 与 23,040 H200 GPU-hours 成本；分析失败证明锚定、神经 Lean feedback、Mathlib 依赖图检索、持久 proof graph、异构 solver 预算路由；建立六层证据栈（干净构建/statement review/公理卫生/独立内核/论文覆盖/共同体确认），并对 Anthropic zeta 67.2% 下界、费马形式化、2026-11 Alpöge RH/GRH 个人声称做严格分层审计，附 18 条工程 Checklist。
 
 📅 2026-11-24 ｜ 🖼 架构图 ×4 ｜ 📄 [Markdown](formal-theorem-proving/report.md)
+
+### [浏览器智能体 Web Agents：当 AI 替你上网](https://ckirchhoff2021.github.io/knowledge-base/models/web-agent/report.html)
+
+2024 年底以来商业化声量最大、却长期被桌面 GUI 报告顺带提及的独立方向：四年谱系（WebGPT/WebShop → Mind2Web/WebArena/SeeAct/Set-of-Mark → 三巨头 90 天连环入局 Anthropic computer use/Google Mariner/OpenAI Operator → WebRL/WebAgent-R1/WebSailor/WebDancer 多轮 RL）；核心矛盾是 **grounding（接地定位）而非推理**——SeeAct 经典实验 GPT-4V 在 Mind2Web 实时网站人工接地达 51.1%、自己接地大幅下滑；DOM/可访问性树（Playwright MCP/browser-use）vs 纯视觉截图 grounding 两条感知路线取舍；基准体系（WebArena 812 任务/VisualWebArena/WorkArena/WebVoyager 原始 59.1%/BrowseComp 1266 难题/OSWorld）与 2026 评测祛魅（WebArena-Lite 全 165 任务人工审计找回 5.45–8.49pp 假阴性、AndroidWorld 泛化三级阶梯上 RL 增益 +17.5/+11.1/+4.2→0）；开源小模型经端到端多轮 RL 逼近专有（WebRL Llama-3.1-8B 4.8%→42.4%）；系统开源栈与云端浏览器；服务端安全（腾讯玄武白皮书 4 个真实 RCE、SEChrome、提示注入、AgentDojo）；中国生态与治理（信通院/中国电信首部智能体安全白皮书）；Operator 独立产品仅存活约六个月即并入 ChatGPT agent 的产业收敛；并对网传 2026 关停/巨额融资/97% 饱和分等无一手依据说法逐条勘误。
+
+📅 2026-12-03 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](web-agent/report.md)

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>图 3 · 两条感知路线的取舍与汇合</title>
+<style>html,body{margin:0;padding:0;background:#0d1117}
+svg{display:block;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}</style>
+</head><body><svg viewBox="0 0 1240 580" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1240" height="580" fill="#0d1117"/>
+<text x="40" y="40" fill="#e6edf3" font-size="22" font-weight="700">图 3 · 两条感知路线的取舍与汇合</text>
+<text x="40" y="66" fill="#8b949e" font-size="12.5">结构化便宜快但脆；视觉鲁棒通用但贵；二者在执行层统一，生产系统几乎总是混合</text>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#58a6ff"/></marker></defs>
+<rect x="40" y="110" width="560" height="300" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+<text x="53" y="133" fill="#39c5cf" font-size="14" font-weight="700">路线 A · 结构化（DOM / 可访问性树）</text>
+<text x="53" y="154" fill="#e6edf3" font-size="13"></text>
+<text x="53" y="172" fill="#e6edf3" font-size="13">把页面蒸馏成交互元素列表，模型按索引选择</text>
+<text x="53" y="190" fill="#e6edf3" font-size="13">Playwright MCP / browser-use / Stagehand / Mind2Web</text>
+<text x="53" y="208" fill="#e6edf3" font-size="13"></text>
+<text x="53" y="226" fill="#e6edf3" font-size="13">✔ 文本 token，便宜　　　　✔ &lt;1s/步，快</text>
+<text x="53" y="244" fill="#e6edf3" font-size="13">✔ 可直接读隐藏文本 / 属性</text>
+<text x="53" y="262" fill="#e6edf3" font-size="13">✘ 动态 SPA、shadow-DOM、混淆标记脆弱</text>
+<text x="53" y="280" fill="#e6edf3" font-size="13">✘ 看到的不是用户看到的（视觉细节丢失）</text>
+<rect x="640" y="110" width="560" height="300" rx="10" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+<text x="653" y="133" fill="#bc8cff" font-size="14" font-weight="700">路线 B · 视觉（截图 + VLM grounding）</text>
+<text x="653" y="154" fill="#e6edf3" font-size="13"></text>
+<text x="653" y="172" fill="#e6edf3" font-size="13">截屏后由视觉语言模型定位坐标并动作</text>
+<text x="653" y="190" fill="#e6edf3" font-size="13">Anthropic CUA / OpenAI Operator / Skyvern / UI-TARS</text>
+<text x="653" y="208" fill="#e6edf3" font-size="13"></text>
+<text x="653" y="226" fill="#e6edf3" font-size="13">✔ 对 JS 重、DOM 混淆站点鲁棒、跨端通用</text>
+<text x="653" y="244" fill="#e6edf3" font-size="13">✔ 「看到用户看到的」</text>
+<text x="653" y="262" fill="#e6edf3" font-size="13">✘ 每步 2–5s、截图 token 贵</text>
+<text x="653" y="280" fill="#e6edf3" font-size="13">✘ 易被反爬指纹识别，坐标受分辨率影响</text>
+<rect x="330" y="452" width="580" height="96" rx="10" fill="#101820" stroke="#3fb950" stroke-width="1.5"/>
+<text x="343" y="475" fill="#3fb950" font-size="14" font-weight="700">共同执行层 · CDP / Playwright + 统一动作空间</text>
+<text x="343" y="496" fill="#e6edf3" font-size="13">click / type / scroll / goto / tab …（结构化索引 或 像素坐标 都映射到同一组原子动作）</text>
+<text x="343" y="514" fill="#e6edf3" font-size="13">生产实践：两者混合 + 敏感步骤人工兜底；Set-of-Mark 用视觉叠加编号桥接两条路线</text>
+<line x1="320" y1="410" x2="470" y2="452" stroke="#3fb950" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="920" y1="410" x2="770" y2="452" stroke="#3fb950" stroke-width="2" marker-end="url(#ah)"/></svg></body></html>

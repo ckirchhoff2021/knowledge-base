@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>图 4 · 基准谱系与评测祛魅：分数是怎么被「注水」的</title>
+<style>html,body{margin:0;padding:0;background:#0d1117}
+svg{display:block;font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}</style>
+</head><body><svg viewBox="0 0 1240 580" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="1240" height="580" fill="#0d1117"/>
+<text x="40" y="40" fill="#e6edf3" font-size="22" font-weight="700">图 4 · 基准谱系与评测祛魅：分数是怎么被「注水」的</text>
+<text x="40" y="66" fill="#8b949e" font-size="12.5">静态→自托管→在线→开放桌面的真实性阶梯，与假阴性、环境过拟合两类系统性偏差</text>
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#58a6ff"/></marker></defs>
+<rect x="40" y="96" width="266" height="118" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+<text x="53" y="119" fill="#39c5cf" font-size="13.5" font-weight="700">① 静态离线</text>
+<text x="53" y="138.0" fill="#e6edf3" font-size="12">Mind2Web（缓存页面）</text>
+<text x="53" y="155.5" fill="#e6edf3" font-size="12">快、可复现</text>
+<text x="53" y="173.0" fill="#e6edf3" font-size="12">但脱离在线分布</text>
+<rect x="338" y="96" width="266" height="118" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="351" y="119" fill="#58a6ff" font-size="13.5" font-weight="700">② 自托管可复现</text>
+<text x="351" y="138.0" fill="#e6edf3" font-size="12">WebArena 812 任务</text>
+<text x="351" y="155.5" fill="#e6edf3" font-size="12">VisualWA / WorkArena</text>
+<text x="351" y="173.0" fill="#e6edf3" font-size="12">功能状态判定</text>
+<rect x="636" y="96" width="266" height="118" rx="10" fill="#161b22" stroke="#bc8cff" stroke-width="1.5"/>
+<text x="649" y="119" fill="#bc8cff" font-size="13.5" font-weight="700">③ 在线真实</text>
+<text x="649" y="138.0" fill="#e6edf3" font-size="12">WebVoyager / WebCanvas</text>
+<text x="649" y="155.5" fill="#e6edf3" font-size="12">BrowseComp 1266 难题</text>
+<text x="649" y="173.0" fill="#e6edf3" font-size="12">真实但易漂移</text>
+<rect x="934" y="96" width="266" height="118" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+<text x="947" y="119" fill="#d29922" font-size="13.5" font-weight="700">④ 开放桌面</text>
+<text x="947" y="138.0" fill="#e6edf3" font-size="12">OSWorld（含浏览器）</text>
+<text x="947" y="155.5" fill="#e6edf3" font-size="12">跨应用长程</text>
+<text x="947" y="173.0" fill="#e6edf3" font-size="12">最难、最慢</text>
+<line x1="306" y1="155" x2="336" y2="155" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="604" y1="155" x2="634" y2="155" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="902" y1="155" x2="932" y2="155" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="240" fill="#8b949e" font-size="12">真实性 / 端到端程度 →</text>
+<text x="1200" y="240" fill="#8b949e" font-size="12" text-anchor="end">← 可复现 / 评测成本</text>
+<rect x="40" y="262" width="370" height="168" rx="10" fill="#101820" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="53" y="285" fill="#58a6ff" font-size="13.5" font-weight="700">可信度三角（难兼得）</text>
+<text x="53" y="304.0" fill="#e6edf3" font-size="12">• 功能正确性：按最终状态/答案判，而非 LLM 文本</text>
+<text x="53" y="321.5" fill="#e6edf3" font-size="12">• 可复现：自托管固定环境</text>
+<text x="53" y="339.0" fill="#e6edf3" font-size="12">• 真实分布：在线、动态、需登录</text>
+<text x="53" y="356.5" fill="#e6edf3" font-size="12">WebArena 取 ①②；BrowseComp 取 ③；</text>
+<text x="53" y="374.0" fill="#e6edf3" font-size="12">任何基准都在三角里做取舍</text>
+<rect x="438" y="262" width="366" height="168" rx="10" fill="#1c1410" stroke="#d29922" stroke-width="1.5"/>
+<text x="451" y="285" fill="#d29922" font-size="13.5" font-weight="700">注水 A：评分器漏判（假阴性）</text>
+<text x="451" y="304.0" fill="#e6edf3" font-size="12">WebArena-Lite 全 165 任务人工审计</text>
+<text x="451" y="321.5" fill="#e6edf3" font-size="12">GPT-5.5 四配置：人工找回 5.45–8.49pp</text>
+<text x="451" y="339.0" fill="#e6edf3" font-size="12">自动评分器漏掉的成功</text>
+<text x="451" y="356.5" fill="#e6edf3" font-size="12">→ 报出的分数系统性偏低、轨迹被误判</text>
+<text x="451" y="374.0" fill="#e6edf3" font-size="12">arXiv 2610.01491（2026-10）</text>
+<rect x="832" y="262" width="368" height="168" rx="10" fill="#1c1014" stroke="#f85149" stroke-width="1.5"/>
+<text x="845" y="285" fill="#f85149" font-size="13.5" font-weight="700">注水 B：环境过拟合（假高分）</text>
+<text x="845" y="304.0" fill="#e6edf3" font-size="12">AndroidWorld-Gen 三级泛化阶梯</text>
+<text x="845" y="321.5" fill="#e6edf3" font-size="12">RL 增益 +17.5 / +11.1 / +4.2 → 0</text>
+<text x="845" y="339.0" fill="#e6edf3" font-size="12">训练分一直涨、评测分饱和</text>
+<text x="845" y="356.5" fill="#e6edf3" font-size="12">PPO 下复现，且先验越强 RL 增益越小</text>
+<text x="845" y="374.0" fill="#e6edf3" font-size="12">arXiv 2603.07432（2026）</text>
+<rect x="40" y="458" width="1160" height="92" rx="10" fill="#101d14" stroke="#3fb950" stroke-width="1.5"/>
+<text x="53" y="481" fill="#3fb950" font-size="13.5" font-weight="700">工程纪律：进生产前的三道独立校验</text>
+<text x="53" y="500.0" fill="#e6edf3" font-size="12.5">① 独立于训练环境的隐藏站点集（防过拟合）　② 人工轨迹抽检 + 首个关键错误标注（防评分器误判）</text>
+<text x="53" y="517.5" fill="#e6edf3" font-size="12.5">③ 评判模型 / 站点版本锁定（防在线漂移）；并同时报告 pass@1、步数预算与部分完成率，而非单一成功率</text></svg></body></html>
