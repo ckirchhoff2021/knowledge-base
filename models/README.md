@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **41 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **42 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -209,6 +209,12 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 继参数缩放、后训练之后的第三条能力轴：长思维链、并行采样、树/图搜索与自验证，以及 o1、s1 budget forcing、DeepSeek-R1 与过度思考的治理。
 
 📅 2026-10-25 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](test-time-scaling/report.md)
+
+### [输入自适应推理算力](https://ckirchhoff2021.github.io/knowledge-base/models/adaptive-compute/report.html)
+
+当「不是每个问题都值得深思」：继参数/训练/测试时三条缩放曲线之后的**第四条效率轴**——给定共享预算，这一次/这一步该给多少算力。四类输入（容易/响应/饱和/顽石）的倒 U 形算力响应、拉格朗日「影子价格 λ」逐题解耦与 Solve-then-Learn、ACT→Universal Transformer→MoD 条件计算十年源流、When×What×How×粒度四轴分类学；深拆六条技术路线（事前难度预测与档位/模型路由、事中熵/隐状态相位/答案稳定性停机、RL/蒸馏/0.3% 权重编辑内生、架构原生自适应深度、SparseCheck 亚线性验证与 CAIR/SemCDCL、Agent 每步/每轮预算与元推理）；2026 祛魅七证（边际转负、答对后改错、89% 思维陷阱、努力买到的是信心而非正确、effort 是天花板不是旋钮、低起步失败再升级严格占优）与八家厂商 reasoning_effort 矩阵，附 Pareto/保形风险/校准/安全评测法与 18 条 Checklist。
+
+📅 2026-12-07 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](adaptive-compute/report.md)
 
 ### [全双工实时语音对话模型](https://ckirchhoff2021.github.io/knowledge-base/models/full-duplex-speech/report.html)
 

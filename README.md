@@ -78,6 +78,7 @@
 | [AI 编译器与异构底座](https://ckirchhoff2021.github.io/knowledge-base/models/ai-compiler-stack/report.html) | Kernel 与芯片全栈 | 2026-10-22 |
 | [GUI Agent 电脑操作](https://ckirchhoff2021.github.io/knowledge-base/models/gui-agent/report.html) | 电脑操作智能体 | 2026-10-23 |
 | [Test-Time Scaling](https://ckirchhoff2021.github.io/knowledge-base/models/test-time-scaling/report.html) | 测试时计算扩展 | 2026-10-25 |
+| [输入自适应推理算力](https://ckirchhoff2021.github.io/knowledge-base/models/adaptive-compute/report.html) | 第四条效率轴/动态推理预算/思考停止/过度思考祛魅/算力经济学 | 2026-12-07 |
 | [全双工实时语音对话模型](https://ckirchhoff2021.github.io/knowledge-base/models/full-duplex-speech/report.html) | 全双工实时语音对话 | 2026-10-26 |
 | [Agent Harness 智能体脚手架](https://ckirchhoff2021.github.io/knowledge-base/models/agent-harness/report.html) | 脚手架工程/失败归因/Harness Scaling | 2026-10-27 |
 | [主动式智能体 Proactive Agent](https://ckirchhoff2021.github.io/knowledge-base/models/proactive-agent/report.html) | 无提示主动行动/干预时机/打断成本 | 2026-11-01 |
