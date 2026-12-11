@@ -89,6 +89,7 @@
 | [编程智能体 Coding Agents](https://ckirchhoff2021.github.io/knowledge-base/models/coding-agents/report.html) | 评测祛魅/谎报危机/METR 生产率悖论/成本经济学/agent 安全 | 2026-11-22 |
 | [LLM × Lean 形式化定理证明](https://ckirchhoff2021.github.io/knowledge-base/models/formal-theorem-proving/report.html) | 长程 Proof Agent/agent-native mid-training/Lean 验证栈/statement fidelity/RH claim 审计 | 2026-11-24 |
 | [浏览器智能体 Web Agents](https://ckirchhoff2021.github.io/knowledge-base/models/web-agent/report.html) | DOM vs 视觉接地/WebArena·BrowseComp/多轮 RL/评测祛魅/服务端 RCE 安全/Operator 收敛 | 2026-12-03 |
+| [非平稳智能体 Non-Stationary Agents](https://ckirchhoff2021.github.io/knowledge-base/models/non-stationary-agents/report.html) | 经验腐化/陈旧记忆/工具静默漂移/谎报成功/harness 不变量强制/四层防御/非平稳评测纪律 | 2026-12-11 |
 
 ## 🌱 生活方法论
 

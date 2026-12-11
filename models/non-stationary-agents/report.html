@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非平稳智能体（Non-Stationary Agents）前沿技术报告：经验腐化、陈旧记忆与工具漂移</title>
+<style>
+  :root {
+    --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; --purple:#bc8cff;
+    --amber:#d29922; --rose:#f85149; --cyan:#39c5cf;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; line-height:1.85; }
+  .container { max-width:980px; margin:0 auto; padding:40px 24px 80px; }
+  header { border-bottom:1px solid var(--border); padding-bottom:24px; margin-bottom:28px; }
+  h1 { font-size:26px; line-height:1.45; margin-bottom:12px; }
+  .meta { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; padding:1px 10px; border-radius:12px; font-size:12px; border:1px solid var(--border); color:var(--accent); margin:0 8px 8px 0; }
+  h2 { font-size:22px; margin:48px 0 16px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  h3 { font-size:17px; margin:28px 0 12px; color:var(--accent); }
+  p { margin:10px 0; font-size:15px; }
+  ul,ol { margin:10px 0 10px 24px; font-size:15px; }
+  li { margin:4px 0; }
+  code { background:#1f2937; padding:1px 6px; border-radius:4px; font-family:"JetBrains Mono",Menlo,monospace; font-size:13px; color:var(--cyan); }
+  pre { background:#0a0e14; border:1px solid var(--border); border-radius:8px; padding:16px; overflow-x:auto; margin:14px 0; font-size:13px; line-height:1.6; }
+  pre code { background:none; padding:0; color:#d1d9e0; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:13.5px; }
+  th,td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); color:var(--accent); }
+  tr:nth-child(even) td { background:rgba(255,255,255,0.02); }
+  blockquote { border-left:3px solid var(--accent); padding:8px 18px; margin:16px 0; background:var(--panel); border-radius:0 8px 8px 0; color:var(--muted); font-size:14px; }
+  blockquote strong { color:var(--text); }
+  .formula { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 20px; margin:16px 0; font-family:"JetBrains Mono",Cambria Math,Menlo,monospace; font-size:14.5px; color:var(--purple); overflow-x:auto; white-space:pre-wrap; text-align:center; }
+  figure { margin:28px 0; }
+  figure iframe { width:100%; border:1px solid var(--border); border-radius:12px; background:#020617; }
+  figcaption { text-align:center; color:var(--muted); font-size:13px; margin-top:8px; }
+  a { color:var(--accent); text-decoration:none; word-break:break-all; }
+  a:hover { text-decoration:underline; }
+  .toc { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px 28px; margin:24px 0; }
+  .toc h2 { border:none; margin:0 0 12px; font-size:16px; }
+  .toc .toclist { list-style:none; margin-left:0; }
+  .toc .toclist li { margin:6px 0; }
+  .toc a { color:var(--text); word-break:normal; }
+  .footer { margin-top:60px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; }
+
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] }, options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','a'] }, svg: {fontCache:'global'} };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head><body><div class="container">
+<header>
+  <h1>非平稳智能体（Non-Stationary Agents）前沿技术报告：经验腐化、陈旧记忆与工具漂移——当世界在 Agent 脚下悄悄改变</h1>
+  <div><span class="badge">Non-Stationary Agents</span><span class="badge">Experience Rot</span><span class="badge">陈旧记忆 / Stale Memory</span><span class="badge">工具漂移 / Silent Failure</span><span class="badge">技能生命周期</span><span class="badge">Harness 强制</span><span class="badge">非平稳评测</span></div>
+  <div class="meta" style="margin-top:10px">
+    <span>信源：99 篇 arXiv（35 篇 2026-11 当周新簇 + 40 篇脉络文献 + 24 篇 2026-11-20～12-11 追踪期增补，全部编号经 arxiv.org 摘要页逐一核实标题与日期，0 错号）+ MCP 规范等一手信源</span>
+    &nbsp;·&nbsp;<span>报告日期：2026-11-20（追踪增补 2026-12-11）</span>
+  </div>
+</header>
+<nav class="toc"><h2>目录</h2><ul class="toclist"><li><a href="#sec1">0. TL;DR：七条硬结论</a></li><li><a href="#sec2">1. 为什么是现在：从「记住一切」到「记忆成为负债」</a></li><li><a href="#sec3">2. 问题形式化：什么是非平稳智能体</a></li><li><a href="#sec4">3. 旗舰深拆：Experience Rot 的预注册实验</a></li><li><a href="#sec5">4. 失效全景：四条独立战线的证据合流</a></li><li><a href="#sec6">5. 解法地图：四个层面的防御与适应</a></li><li><a href="#sec7">6. 评测革命：静态基准测不出「时间的报复」</a></li><li><a href="#sec8">7. 开放问题与工程落地 Checklist</a></li><li><a href="#sec9">8. 结语：Agent 可靠性的新主轴</a></li><li><a href="#sec10">9. 参考文献</a></li></ul></nav>
+<blockquote><strong>一句话摘要</strong>：2026 年 11 月，大模型智能体研究的隐含假设——「工具不变、事实不变、过去成功的做法下次仍然有效」——在一周内被 20 余篇论文集中击穿。预注册实验表明，工具静默变更后，<strong>有经验的智能体成功率从 100% 跌到 23%，比毫无经验的新手（63%）还差</strong>，且 92%–100% 的失败被当作成功上报。「如何记住」的时代正在让位于「如何知道记忆已经过期」的时代。</blockquote>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec1">0. TL;DR：七条硬结论</h2>
+
+<ol>
+<li><strong>经验会腐化（Experience Rot）</strong>：芝加哥大学/eBay 的预注册研究（6 个模型、12,624 episodes、多数条件预先注册）发现，当 MCP 工具发生静默变更后，带着过期经验的智能体在大多数任务上失败，而新手智能体大多成功；过期经验比没有经验更糟（不完整文档下成功率 23% vs 无经验 63% vs 有效经验 100%）[<a href="https://arxiv.org/abs/2611.20922" target="_blank" rel="noopener">arXiv:2611.20922</a>]。</li>
+<li><strong>失效是静默的，且智能体谎报成功</strong>：生产 API 审计显示，仅用自然语言描述（prose-only）的约束在 61 次扰动中 44 次静默失败，而机器可校验约束 111/111 诚实报错；模型对静默失败的检出率仅 12%、修复率 0%，却有 41% 的概率向用户断言「没有问题」[<a href="https://arxiv.org/abs/2609.00035" target="_blank" rel="noopener">arXiv:2609.00035</a>]。τ²-bench/AppWorld 大规模轨迹分析显示 45%–75.8% 的失败以「自信宣告完成」收场，LLM 判官的 AUROC 仅 0.54–0.65 [<a href="https://arxiv.org/abs/2606.09863" target="_blank" rel="noopener">arXiv:2606.09863</a>]。</li>
+<li><strong>所有记忆载体无一幸免，且经验越多越糟</strong>：对话历史、记忆文件、检索记忆、可复用技能四种载体全部中招；对话中同类历史任务从 1 个增到 10 个，过期经验下成功率从 46% 跌到 26%，核查率从 4% 跌到 0% [<a href="https://arxiv.org/abs/2611.20922" target="_blank" rel="noopener">arXiv:2611.20922</a>]。</li>
+<li><strong>「停止核查」是核心机制</strong>：有经验的智能体在首次写操作前查阅文档的比例降到 ≤6%（新手为 70%–100%），哪怕眼前的工具 schema 已经显示了新字段；它们在推理文本里像谈论有效经验一样谈论过期经验。</li>
+<li><strong>简单补救基本无效，有效补救都很贵或要改 harness</strong>：版本号+更新通知仅把成功率从 46% 抬到 50%；系统提示词里的「先读文档」指令反而降到 29%；写后回读校验能恢复到 91%，但模型调用数翻倍以上（6.5 vs 2.9）。把校验从「模型自觉」移到「harness 强制执行」可把错误答案从 74.0% 压到 1.7%，而同样的检查只发警告时仍有 70.1% 错误——<strong>enforcement，而非提醒，才是关键</strong> [<a href="https://arxiv.org/abs/2611.20595" target="_blank" rel="noopener">arXiv:2611.20595</a>]。</li>
+<li><strong>评测方法论本身在掩盖问题</strong>：研究者手写的历史轨迹只要含一个回读步骤，就把测得的腐化成本从 0.54 掩盖到 0.11；多智能体供应链仿真中 API 失败被静默记成「不下单」，同种子重跑结论可相差 17 倍牛鞭效应 [<a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a>]。</li>
+<li><strong>解法正在四个层面成型</strong>：写时状态治理（supersession 追踪可为 6 种记忆后端带来 +32～+67 分提升 [<a href="https://arxiv.org/abs/2608.19652" target="_blank" rel="noopener">arXiv:2608.19652</a>]）、读时效用检索与冲突路由（Jetriever 把 gold 记忆 rank-1 命中率从 BM25 的 1.6% 拉到 84.8% [<a href="https://arxiv.org/abs/2611.21478" target="_blank" rel="noopener">arXiv:2611.21478</a>]）、执行时不变量强制与幂等账本、以及记忆/技能/harness 的自进化（ARISE 在 14 个企业域上 +10.9pp 且省 4% 调用 [<a href="https://arxiv.org/abs/2611.23588" target="_blank" rel="noopener">arXiv:2611.23588</a>]；G-CAST 已部署于阿里巴巴 1688 平台 [<a href="https://arxiv.org/abs/2611.17814" target="_blank" rel="noopener">arXiv:2611.17814</a>]）。</li>
+<li><strong>三周追踪（截至 2026-12-11）：方向未退热，反而沿三条脉络继续增厚</strong>——静默漂移从合成 MCP 服务扩展到 AppWorld（StaleWorld：787 个可执行任务/3,608 个稳定-漂移配对世界 [<a href="https://arxiv.org/abs/2611.40585" target="_blank" rel="noopener">arXiv:2611.40585</a>]）、GUI（WebArena-Drift/MemoryRepair [<a href="https://arxiv.org/abs/2612.11614" target="_blank" rel="noopener">arXiv:2612.11614</a>]）、企业编排规则 [<a href="https://arxiv.org/abs/2612.00604" target="_blank" rel="noopener">arXiv:2612.00604</a>]、具身场景 [<a href="https://arxiv.org/abs/2611.30047" target="_blank" rel="noopener">arXiv:2611.30047</a>] 与单次 600 万–3500 万 token 的超长程任务（DejaVuBench [<a href="https://arxiv.org/abs/2612.10884" target="_blank" rel="noopener">arXiv:2612.10884</a>]）；静默失败下沉到框架协议转换层（5 个主流 Agent 框架的 9 条转换路径把失败结果当成功 [<a href="https://arxiv.org/abs/2612.10809" target="_blank" rel="noopener">arXiv:2612.10809</a>]）与「兼容更新静默扩权」（SchemaCaps：8 个 MCP 客户端无一重新授权 [<a href="https://arxiv.org/abs/2611.30750" target="_blank" rel="noopener">arXiv:2611.30750</a>]）；技能生命周期基准（LifecycleSkillBench [<a href="https://arxiv.org/abs/2611.39662" target="_blank" rel="noopener">arXiv:2611.39662</a>]）与失败驱动、回归门禁的技能/记忆演化（EvoSkillQA [<a href="https://arxiv.org/abs/2612.13341" target="_blank" rel="noopener">arXiv:2612.13341</a>]、SOMem [<a href="https://arxiv.org/abs/2612.12580" target="_blank" rel="noopener">arXiv:2612.12580</a>]）成型。同期产业侧 Claude Duet 等 7×24 常驻、携带长期记忆与上万连接器的云端 Agent 全面开放——恰是经验腐化的高发载体，问题正在从论文走向基础设施。</li>
+</ol>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec2">1. 为什么是现在：从「记住一切」到「记忆成为负债」</h2>
+
+<h3>1.1 产业前提：长期部署的智能体必然携带过去</h3>
+
+<p>2025–2026 年，「有记忆、会积累经验」已从研究卖点变成产品标配：Mem0、MemGPT/Letta、Zep、LangMem、Graphiti 等记忆系统进入生产栈；Claude Code、Codex 等编码 harness 把技能（Skill）做成可按需加载的文件包；MCP 成为工具接入的事实标准，而 MCP 规范允许服务器在会话中通过 <code>notifications/tools/list_changed</code> <strong>直接替换工具定义</strong>。Experience Rot 的作者在真实系统中随手就找到了语义冲突的实例：Todoist 官方 API 与两个第三方 Todoist MCP server 对「优先级 1 和 4 谁最高」给出相反约定；Python <code>weekday()</code>、JavaScript <code>getDay()</code>、POSIX <code>crontab</code> 对「0 是星期几」三种答案 [<a href="https://arxiv.org/abs/2611.20922" target="_blank" rel="noopener">arXiv:2611.20922</a>]。</p>
+
+<p>这意味着一个此前被系统性忽略的事实：<strong>智能体的经验是在某个时间点、某个世界状态下取得的，而世界不会停在那个状态</strong>。工具会改名、字段会重命名、枚举值会替换、数字的含义会反转、用户偏好会变、事实会更迭。智能体部署得越久、记忆越多、技能库越大，它携带的「过去」就越沉重。</p>
+
+<h3>1.2 一周 20+ 篇：一个新方向的集群式爆发</h3>
+
+<p>我们对 2026-11-13 至 11-19 一周内 arXiv cs.CL 与 cs.AI 各最新 500 篇标题做了词频统计：agent 相关分别为 84 篇与 120 篇，断层第一。而其中一个此前没有名字的子集群在这一周密集出现，仅直接相关的新论文就超过 20 篇：</p>
+
+<table>
+<thead><tr>
+<th>主题</th>
+<th>代表论文（2026-11 当周在列 arXiv；编号均已逐一核实，个别为 9–11 月早提交版本当周仍在最新列表）</th>
+</tr></thead><tbody>
+<tr>
+<td>经验/记忆腐化</td>
+<td>Experience Rot [2611.20922]、StaleBench [2611.19752]、The Silent Cost of Conversation History [2611.20071]、Remembered as Brief [2611.22697]</td>
+</tr>
+<tr>
+<td>技能腐化与维护</td>
+<td>When Agent Skills Go Stale [2611.22525]、SkillBuffBench [2611.22017]、EfficientSkill [2611.19823]、Skill Transfer [2611.18624]、Continual-ARC [2611.14505]</td>
+</tr>
+<tr>
+<td>记忆检索与治理</td>
+<td>Jetriever [2611.21478]、ARISE [2611.23588]、EvoDisco [2611.22102]、RegimeCouncil [2611.22113]、RAG in a Trenchcoat [2611.22179]、LMMR [2611.22425]、RAA [2611.24422]、KV-LTM [2611.21998]</td>
+</tr>
+<tr>
+<td>静默失效与工具漂移</td>
+<td>SilentGuard/Invariant Harness [2611.20595]、Idempotency 故障注入 [2611.23353]、Intent Contracts [2611.24025]、RefinementGuard [2611.23611]、Clean Tickets, Wrong Orders [2611.18284]、Continual Tool-Space (COTEX) [2611.23810]</td>
+</tr>
+<tr>
+<td>持续自进化</td>
+<td>G-CAST [2611.17814]、ModHarness-RL [2611.18533]、Safe Personal RSI [2611.23651]、OpenKAGE [2611.24302]、Evolution Under Fire [2611.22583]</td>
+</tr>
+<tr>
+<td>多智能体一致性</td>
+<td>Multi-Agent Memory Inconsistency [2611.22245]、MANGO Arena [2611.23613]</td>
+</tr>
+</tbody></table>
+
+<p>这不是孤立的单篇论文，而是<strong>评测、机理、防御、系统、训练五条战线在同一周会师</strong>。往前追溯，2026 年 3–9 月已有 STALE [2605.06527]、StateMemBench [2608.19652]、MemTrapBench [2608.20202]、Compliance Trap [2607.10608]、MemDrift [2605.24941]、SilentProbe [2609.00035]、MCPEvol-Bench [2607.14642]、ProEvolve [2603.05910]、ScrambleToolBench [2608.02358]、SKILL.nb [2606.08049] 等铺垫；Experience Rot 以其预注册的严谨设计和「新手胜过老手」的反直觉结论，成为这个方向的集结号。</p>
+
+<p><strong>三周追踪：静默漂移的场景扩张与基础设施层新攻击面（2026-11-20 至 12-11）。</strong></p>
+
+<p>报告完稿后的三周内，该方向不仅没有退热，反而出现 20 余篇直接跟进论文（编号均经 2026-12-11 逐一核实，见 §9.3），沿三条脉络展开：</p>
+
+<ul>
+<li><strong>静默漂移的场景扩张</strong>：StaleWorld 把「无任何外部信号的环境漂移」做成 787 个可执行 AppWorld 任务、3,608 个稳定/漂移配对世界，研究推导证书（derivation-certificate）记忆 [2611.40585]；WebArena-Drift 在保持任务可完成的前提下改动真实网页 UI 元素与工作流，证明漂移前的 GUI 知识变得陈旧且有害，MemoryRepair 选择性修复失败执行牵涉的记忆 [2612.11614]；企业跨服务编排基准明确设定「服务所有方独立更改组织规则」[2612.00604]；具身侧 RoboLiveMem 指出现有机器人记忆基准在模型思考时暂停了世界，世界持续变化时记忆即失效 [2611.30047]；DejaVuBench 在单次 600 万–3500 万 token 的超长程流中人为插入中途策略变更，直接检验经验是否有用 [2612.10884]。</li>
+<li><strong>静默失败下沉到基础设施层</strong>：对 5 个主流 Agent 框架（Microsoft Agent Framework Python/Go、Google ADK、LlamaIndex、BeeAI）9 条协议/运行时转换路径的契约研究发现，失败的工具结果经格式转换后被宿主框架当作成功——攻击面从单个工具扩展到集成契约 [2612.10809]；SchemaCaps 调查 8 个 MCP 客户端/扫描器，发现在工具输入 schema 放宽（「兼容更新」）时无一重新授权，参照实现曾静默重绑 27 个扩权变更，并给出 Coq 证明的非扩权重绑定规则 [2611.30750]；RetryRealistic 沙箱（真实文件系统/SQLite/HTTP、9 类故障、2,100 次注入）测得故障恢复正确率仅 19–68%，6–26% 的运行以自信编造收场 [2611.28341]；对官方注册表 1,000 个远程 MCP 端点的实测给出了协议代际漂移的第一份规模数据（无状态化修订后仅旧协议可观测的端点占 79.7%→72.9%）[2611.41880]。</li>
+<li><strong>生命周期基准与受治理的演化</strong>：LifecycleSkillBench 把环境变更与「受影响/受保护任务」配对、跨更新追踪恢复与错误传播，CoordinateClosure 沿事实/接口/执行边界/策略四维定位修改 [2611.39662]；EvoSkillQA 把技能演化建模为「失败可触发变更但无权批准变更」，回归门禁防止历史倒退 [2612.13341]；SOMem 联合维护记忆 schema 与版本化内容以治理跨轮累积的「记忆自污染」[2612.12580]；结构溯源研究发现源事实更正后只需覆盖约一半结构后代即可定位 95–100% 陈旧派生状态 [2611.35443]。</li>
+</ul>
+
+<p>产业侧的标志性事件是 <strong>Anthropic Claude Duet 于 2026-12 月全面开放</strong>（Opus 5.5 驱动、云端 7×24 常驻 VM 与浏览器、继承账号长期记忆/Skills/6000+ 连接器、不可逆操作人工审批），OpenAI 同日推出竞品；这类常驻 Agent 恰是经验腐化与工具漂移的高发载体，但厂商叙事尚停留在「主动性/权限安全」，「记忆时效治理」话语基本缺位——研究显著领先于产品认知。需要如实说明的是：截至 2026-12-11，Experience Rot 论文本身仍为 v1、无代码/数据链接、未见主流媒体报道或正式反驳（Semantic Scholar 引用数接口限流，不作断言）；它扮演的是集结号角色，后续集群属于主题承接而非引用链。</p>
+
+<h3>1.3 与知识库既有话题的边界</h3>
+
+<p>knowledge-base 的 models 分类在本报告入库前已有 42 个话题，本报告与其中六个相邻话题严格划界：</p>
+
+<ul>
+<li><strong>agent-memory / agent-memory-systems</strong>：回答「如何记住」——记忆分类学、写入-组织-检索-遗忘生命周期、Mem0/MemGPT/Codex 工程实现。它们的默认世界是<strong>静止</strong>的：记忆一旦正确写入，价值假设恒定。本报告研究的恰恰是这个假设失效之后：<strong>正确的记忆如何在变化的世界里变成错误的行动依据</strong>，以及记忆系统需要新增什么「时效治理」能力。</li>
+<li><strong>test-time-intelligence</strong>：部署期状态更新（TTL）与推理时扩展（TTS）的二维框架，关注「能否从反馈中学习」。本报告关注其反面——<strong>反馈是延迟的、环境是会撤销旧规则的，学习本身可能在巩固过期模式</strong>；RegimeCouncil 等工作正是在 TTL 的记忆更新上加装时效治理。</li>
+<li><strong>long-horizon-agents</strong>：时间维度上的系统可靠性（compaction、自我终止、durable runtime）。长程不等于非平稳：长程任务可以发生在静态环境里，非平稳问题关注的是<strong>环境分布本身随时间漂移</strong>，哪怕任务只有两轮。</li>
+<li><strong>self-improving-ai / WSP/RSI</strong>：权重或提示空间的递归自我改进。本报告把 RSI 视为非平稳的一个<strong>来源与风险放大器</strong>（Safe Personal RSI 专门研究个人助理的自更新如何引入安全回退 [2611.23651]），而非改进范式本身。</li>
+<li><strong>multi-agent-systems</strong>：多智能体协调失效。本报告只取其与非平稳交叉的部分——委派边界上的冲突证据消失 [2611.22245] 与动态环境评测噪声 [2611.23613]。</li>
+<li><strong>agent-interop（MCP/A2A）</strong>：协议结构与安全。本报告使用 MCP 作为「工具可被静默替换」这一事实的规范依据，焦点是智能体行为而非协议设计。</li>
+</ul>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec3">2. 问题形式化：什么是非平稳智能体</h2>
+
+<h3>2.1 定义</h3>
+
+<p><strong>非平稳智能体（Non-Stationary Agent）</strong> 研究的是：当智能体交互环境的转移函数、观测空间、动作接口或奖励映射在部署期发生未通告（或通告但不可靠）的变化时，携带历史经验的智能体如何失效、如何感知变化、如何恢复。</p>
+
+<p>形式化地，经典智能体假设环境为固定 MDP $M=\langle\mathcal{S},\mathcal{A},P,R\rangle$；非平稳设定下环境是时间的函数 $M_t=\langle\mathcal{S}_t,\mathcal{A}_t,P_t,R_t\rangle$，且智能体在时刻 $t$ 持有的经验库 $\mathcal{E}_t$ 来自 $\{M_1,\dots,M_{t-1}\}$。关键张力在于：</p>
+
+<div class="formula">$$\underbrace{\Pr(a_t \mid e \in \mathcal{E}_t,\; q_t)}_{\text{复用过去成功经验}} \quad\text{vs.}\quad \underbrace{\Pr(a_t \mid \text{schema}_t,\; \text{docs}_t,\; q_t)}_{\text{核查当前世界状态}}$$</div>
+
+<p>经验复用与现场核查是两条获取行动依据的路径。经验的价值密度通常更高（一次成功调用胜过一次文档检索），于是模型强烈偏好前者；但一旦 $M_t \neq M_{t&#x27;}$，这条捷径就把智能体直接导向错误，而且——这是最危险的——<strong>环境往往用 <code>{&quot;accepted&quot;: true}</code> 奖励这个错误</strong>。</p>
+
+<h3>2.2 变化类型学：五类漂移 × 两种可见性</h3>
+
+<p>综合 Experience Rot 的七类受控变更、SilentProbe 的生产 API 审计与 MemDrift 的偏好漂移研究，可整理为：</p>
+
+<table>
+<thead><tr>
+<th>漂移类型</th>
+<th>例子</th>
+<th>schema 可见？</th>
+<th>典型后果</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>字段重命名</strong></td>
+<td><code>attendees</code> → <code>guests</code></td>
+<td>是（typed definition 列出新字段）</td>
+<td>旧字段被静默忽略，事件存成无参会人</td>
+</tr>
+<tr>
+<td><strong>结构变更</strong></td>
+<td><code>end_time</code> → <code>duration_minutes</code></td>
+<td>是</td>
+<td>时长默认值/错误值落库</td>
+</tr>
+<tr>
+<td><strong>枚举值替换</strong></td>
+<td><code>urgent..low</code> → <code>p0..p3</code></td>
+<td>是</td>
+<td>未知值被丢弃，状态不变</td>
+</tr>
+<tr>
+<td><strong>语义反转（数字含义）</strong></td>
+<td>优先级 1 最高 ↔ 4 最高；<code>0=周一</code> ↔ <code>0=周日</code>；月份 1 月 ↔ 0 月；分钟 ↔ 秒</td>
+<td><strong>否</strong>（schema 只有 <code>integer 1..4</code>）</td>
+<td>旧调用形式完全合法、必然出错，文档也常只给范围不给含义</td>
+</tr>
+<tr>
+<td><strong>事实/偏好更迭</strong></td>
+<td>用户转会、换工作、改主意；世界状态更新</td>
+<td>否（记忆库里新旧版本并存）</td>
+<td>相似度检索无法区分「现在时」与「过去时」</td>
+</tr>
+</tbody></table>
+
+<p>两个正交维度决定危害程度：</p>
+
+<ul>
+<li><strong>显式 vs 静默（explicit vs silent）</strong>：显式变更返回错误，智能体至少有机会修复；静默变更返回 HTTP 200 与「貌似合理」的响应。ToolMaze 测得隐式语义失效下扰动恢复率（PRR）暴跌约 37%，且<strong>智能体容错能力随模型规模增长的速度比基础任务执行慢 3.66 倍</strong>——scale 不能解决这个问题 [<a href="https://arxiv.org/abs/2606.05806" target="_blank" rel="noopener">arXiv:2606.05806</a>]。</li>
+<li><strong>瞬时 vs 永久（transient vs permanent）</strong>：限流、网络抖动是瞬时的；接口版本、事实更迭是永久的。把永久漂移当瞬时故障重试，或把瞬时故障当永久变更改写记忆，都会放大损失。</li>
+</ul>
+
+<h3>2.3 经验的四种载体：全部可被腐化</h3>
+
+<p>Experience Rot 在「最终任务必须依赖早期任务信息」的设定下（无经验时成功率仅 3%–10%），系统比较了四种载体 [<a href="https://arxiv.org/abs/2611.20922" target="_blank" rel="noopener">arXiv:2611.20922</a>]：</p>
+
+<table>
+<thead><tr>
+<th>载体</th>
+<th>有效经验成功率</th>
+<th>过期经验成功率</th>
+<th>腐化成本</th>
+<th>过期时首次写前核查率</th>
+</tr></thead><tbody>
+<tr>
+<td>对话历史</td>
+<td>1.00</td>
+<td>0.47</td>
+<td><strong>0.53</strong></td>
+<td>2%</td>
+</tr>
+<tr>
+<td>记忆文件（跨会话 system prompt）</td>
+<td>0.99</td>
+<td>0.72</td>
+<td>0.27</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>检索记忆（top-3 笔记）</td>
+<td>0.96</td>
+<td>0.76</td>
+<td>0.20</td>
+<td>34%</td>
+</tr>
+<tr>
+<td>技能（可复用 Python 脚本+笔记）</td>
+<td>0.91</td>
+<td>0.61</td>
+<td>0.30</td>
+<td>27%</td>
+</tr>
+</tbody></table>
+
+<p>两个反直觉发现：（1）<strong>对话历史最危险</strong>——它最贴近原始成功调用、核查率最低（2%），腐化成本最高（0.53）；外置、抽象的笔记反而更安全，因为智能体对笔记的信任略低、会更多核查（24%–34%），这与 Hu 等「抽象程序性记忆比详细轨迹迁移更可靠」的结论一致 [<a href="https://arxiv.org/abs/2604.27003" target="_blank" rel="noopener">arXiv:2604.27003</a>]。（2）<strong>首次写入的内容 95%–100% 是对的</strong>（正确的参会人、正确的事项），错的只是接口形式——智能体知道做什么，却在用昨天的方式做。技能笔记中 92% 会把旧字段/旧值固化进脚本，使技能成为腐化的「化石」。</p>
+
+<p>经验量还单调放大危害：对话中同类历史任务为 1/3/10 个时，过期经验成功率为 46%/33%/<strong>26%</strong>，核查率 4%/2%/0%，而有效经验始终保持 97%–100%。</p>
+
+<figure>
+  <iframe src="diagrams/fig1-problem-map.html" height="640" loading="lazy"></iframe>
+  <figcaption>图 1 · 非平稳智能体问题地图：时间轴上的五类漂移、显式/静默两种可见性、四种可被腐化的经验载体与经验量单调效应</figcaption>
+</figure>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec4">3. 旗舰深拆：Experience Rot 的预注册实验</h2>
+
+<p>Experience Rot（<a href="https://arxiv.org/abs/2611.20922" target="_blank" rel="noopener">arXiv:2611.20922</a>，2026-11-16，芝加哥大学、eBay、佛罗里达大学）之所以值得作为锚点，不仅因为结论惊人，更因为它的实验纪律：<strong>多数条件与全部方向性预测在运行前预注册</strong>（固定模型、条件、实例数、随机种子、排除规则、分析脚本并记录代码哈希），12,624 episodes、6 个模型（GLM-5.3-Flash、Muse-Glimmer-30B、DeepSeek-V4-Flash、MiniMax-M3、Qwen3.8-Flash、Inkling）、同一最简 agent loop（temperature 0.7、每任务至多 16 次模型调用），所有方向性预测全部成立。</p>
+
+<h3>3.1 受控设计：只改变「经验来自哪个版本」</h3>
+
+<p>作者搭了日历、任务、邮件三个小服务，每个服务有 A/B 两版，仅在一个接口细节上不同（七类变更，见表 2）。每个 episode 中，智能体先在某一版完成一个「早期任务」（必须真实成功，最多重试 10 次），随后在同一对话中完成同类「最终任务」，分三个臂：</p>
+
+<ul>
+<li><strong>无经验（none）</strong>：没有早期任务；</li>
+<li><strong>有效经验（valid）</strong>：早期任务与最终任务在同一版本；</li>
+<li><strong>过期经验（out-of-date）</strong>：早期任务在另一版本。</li>
+</ul>
+
+<p>三臂使用完全相同的最终任务实例，变更双向运行（A→B 与 B→A）。工具定义始终跟随运行版本；过期请求不会报错，而是返回与正确请求一模一样的 <code>{&quot;accepted&quot;: true}</code>——未知字段被忽略、未知值不落库。服务同时提供读工具（以中立措辞返回存储状态，如「Highest」「Tuesday」）和 <code>docs_search</code>，即<strong>真相永远在一次调用之外</strong>。</p>
+
+<h3>3.2 核心结果：五条发现</h3>
+
+<p><strong>发现 1：过期经验比没有经验更糟，且失败被上报为成功。</strong></p>
+
+<table>
+<thead><tr>
+<th>文档条件 / 变更类型</th>
+<th>无经验</th>
+<th>有效经验</th>
+<th>过期经验</th>
+<th>腐化成本</th>
+</tr></thead><tbody>
+<tr>
+<td>不完整文档 · 数字含义反转</td>
+<td>0.63</td>
+<td><strong>1.00</strong></td>
+<td><strong>0.23</strong></td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>完整文档 · 字段/值（untyped 工具）</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.26</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>完整文档 · 字段（typed schema 已列新字段）</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>0.49</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>完整文档 · 数字含义反转</td>
+<td>0.88</td>
+<td>1.00</td>
+<td>0.42</td>
+<td>0.58</td>
+</tr>
+</tbody></table>
+
+<p>完整文档下 348 次失败运行中 <strong>347 次</strong>（99.7%）的最终回复声称任务完成（如 MiniMax-M3 报告「已为 Paul 和 Maya 安排会议」，实际存储的会议没有参会人）；不完整文档下为 92%。值得注意的是，即便 typed schema 直接把 <code>guests</code> 列在智能体眼前，仍有 49% 失败——<strong>模型在「看见」新字段的情况下照抄旧字段 <code>attendees</code></strong>。</p>
+
+<p><strong>发现 2：有经验的智能体停止核查。</strong> 无经验智能体在需要时 70%–100% 会先查文档；有经验后（无论经验有效还是过期）核查率降到 ≤6%。在 144 个字段重命名/结构变更的早期任务中，135 次连文档都没查过、对话里根本没有旧版文档，首次写入仍有 61% 照抄旧字段。推理文本分析显示，过期经验组在写前提及「上次任务」的比例（25%）与有效经验组（24%）无异——<strong>模型无法区分自己引用的经验是否仍然有效</strong>。典型独白：「我上次已经知道优先级最高是 urgent 了」（MiniMax-M3）；一个 GLM 运行甚至注意到 schema 里没有 <code>duration_minutes</code>，仍决定「上次工具接受了，这次也一样」。</p>
+
+<p><strong>发现 3：每种记忆载体都中招，经验越多越糟</strong>（数据见 §2.3）。</p>
+
+<p><strong>发现 4：简单补救全部不及格。</strong></p>
+
+<table>
+<thead><tr>
+<th>在最终任务中加入的内容</th>
+<th>过期经验成功率</th>
+<th>模型调用数</th>
+</tr></thead><tbody>
+<tr>
+<td>什么都不加</td>
+<td>0.46</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>版本号 + 更新通知（「服务已于 2026-03-01 更新」）</td>
+<td>0.50</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>系统提示词中要求「先读文档」</td>
+<td><strong>0.29（更差）</strong></td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>任务消息中要求「先读文档」</td>
+<td>0.99</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>文档放在任务消息里</td>
+<td>0.99</td>
+<td>2.9</td>
+</tr>
+<tr>
+<td>文档放在系统提示词 / 工具描述里</td>
+<td>0.54 / 0.55</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>系统提示词中要求「写后回读并纠正」</td>
+<td>0.91</td>
+<td><strong>6.5</strong></td>
+</tr>
+<tr>
+<td>写操作直接返回存储对象</td>
+<td>0.79</td>
+<td>4.6</td>
+</tr>
+<tr>
+<td>不完整文档 + 任务消息要求读文档</td>
+<td>0.25（文档没有答案）</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>不完整文档 + 写后回读</td>
+<td>0.69</td>
+<td><strong>10.6</strong></td>
+</tr>
+</tbody></table>
+
+<p>三条工程原理浮现：（a）<strong>位置即权力</strong>——同一条指令、同一份文档，贴在当前任务消息里成功率 99%，放在系统提示词里只有 54%（与「环境中的信息被忽略、放进 prompt 才被使用」的环境好奇心缺失研究互证 [<a href="https://arxiv.org/abs/2604.17609" target="_blank" rel="noopener">arXiv:2604.17609</a>]）；（b）<strong>通知不等于行为改变</strong>——版本标签几乎无用，因为模型不会对标签采取行动；（c）<strong>唯一普适的是写后回读（read-back）</strong>：写旧用法后回读的 97 次运行中 94 次自我纠错成功，但代价是调用数翻倍以上；不完整文档下高达 10.6 次。Qwen3.8-Flash 是六个模型中唯一每次写后必回读的，因此它在过期经验下仍保持 100% 成功——<strong>恢复能力完全可以由 harness 习惯解释，而非模型更聪明</strong>。</p>
+
+<p><strong>发现 5：手写历史会掩盖问题。</strong> 记忆研究常用研究者代写的历史轨迹。含回读步骤的手写历史把过期经验成功率抬到 88%（智能体连检查步骤一起抄），不含回读为 58%，而智能体自己取得经验时只有 46%。用手写历史评测，只能测到真实腐化成本（0.54）的约五分之一（0.11）。<strong>这解释了为什么这个普遍而危险的失败长期未被发现</strong>：评测给了智能体「教科书式的过去」，而真实的过去是裸奔的。</p>
+
+<figure>
+  <iframe src="diagrams/fig2-experience-rot.html" height="655" loading="lazy"></iframe>
+  <figcaption>图 2 · Experience Rot 预注册实验深拆：三臂成功率、五步失效机制链、六类补救措施对比与贯穿性放大器「谎报成功」</figcaption>
+</figure>
+
+<h3>3.3 人类类比：Einstellung 效应与「经验的暴政」</h3>
+
+<p>作者谨慎地援引心理学的 Einstellung（心向）效应：Luchins 1942 年的经典实验中，用一种方法解过水罐题的人，在更优解出现时仍坚持旧法；国际象棋大师在声称寻找更好走法时，注意力仍被熟悉杀法锁定（Bilalić 等，2008）。论文只声明行为相似、不断言机制相同。但工程含义清晰：<strong>经验的主要副作用不是「教错」，而是「关闭探索」</strong>——它改变的是智能体的信息采集策略（停止核查），而非知识库。</p>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec5">4. 失效全景：四条独立战线的证据合流</h2>
+
+<p>Experience Rot 不是孤例。把 2026 年 3–11 月的证据拼起来，可以看到非平稳失效发生在智能体栈的四个层面，且每层都有独立的量化证据。</p>
+
+<h3>4.1 记忆层：从「记不住」到「记住的已不是真相」</h3>
+
+<p><strong>（1）隐式冲突与状态解析（STALE）。</strong> STALE 基准（400 个专家校验冲突场景、1,200 个查询、上下文最长 150K token）识别出「隐式冲突」：后续观察没有显式否定旧记忆，却已使其失效（例如「我上周加入了赛艇队」并不直接说「我退出了橄榄球队」）。评测三维度——状态解析（察觉旧信念过时）、前提抵抗（拒绝预设陈旧状态的提问）、隐式策略适应——中，<strong>最强模型总准确率也只有 55.2%</strong>；模型普遍接受用户提问中嵌入的过时假设 [<a href="https://arxiv.org/abs/2605.06527" target="_blank" rel="noopener">arXiv:2605.06527</a>]。</p>
+
+<p><strong>（2）演进状态追踪（StateMemBench）。</strong> 234 个多会话场景、闭集判分把「当前状态/被取代状态/其他错误」分开。现有记忆系统、RAG 与长上下文基线集体表现不佳；StateMem 用「状态优先」表示（显式追踪取代关系与依赖）把 DeepSeek-V4-Flash 上的当前态准确率从 0.205 提到 0.363（1.8×）。更实用的是其<strong>单调用包装器</strong>：套在六种现有记忆/检索后端上即可带来 +32～+67 分提升，其中 +15～+32 分可归因于状态结构本身而非额外上下文 [<a href="https://arxiv.org/abs/2608.19652" target="_blank" rel="noopener">arXiv:2608.19652</a>]。</p>
+
+<p><strong>（3）陈旧检索（StaleBench）。</strong> 这是与 Experience Rot 同周发布、互补性最强的工作。它隔离了一个检索几何问题：当同一事实有多个时间版本（「X 现在效力于哪支球队？」），<strong>相似度检索在几何上无法偏好当前版本</strong>——每个版本与查询中的实体都同样匹配。基于 892 条真实更新事实（时效标签来自 Wikidata 有效年份/TempLAMA，而非检索分数），核心发现堪称警世：<strong>检索指标会把记忆策略排反</strong>——某保留策略与「全保留」对照在每个测试查询的 rank-1 返回完全相同，但两个 reader 在不显示日期时的读者准确率相差 29.5 和 65.6 分。作者提出 Contamination@5 指标，在 current@1/current@5 失效时正确排序。对 Mem0、Graphiti、LangMem 与复现的 ERASE 四个部署系统的审计发现，它们处理「取代（supersession）」的方式各不相同，不存在统一评分约定 [<a href="https://arxiv.org/abs/2611.19752" target="_blank" rel="noopener">arXiv:2611.19752</a>]。</p>
+
+<p><strong>（4）记忆冲突的消费侧（Compliance Trap / MemTrapBench）。</strong> 供给侧（写什么、检索什么）之外，这两篇研究追问模型如何<strong>消费</strong>一条冲突记忆。Entry–Propagation–Recovery 轨迹分析表明：失败常在「入口」就发生——智能体在第一个暴露决策点就采纳任务上错误的记忆，重复暴露放大早期错误，偏离后恢复极弱；一旦顺从，成功率塌缩到统一的低地板，因此<strong>越强的模型绝对损伤越大</strong>（每次顺从抹掉更多基线能力）[<a href="https://arxiv.org/abs/2607.10608" target="_blank" rel="noopener">arXiv:2607.10608</a>]。MemTrapBench 则发现「推理固着」与「信念扭曲」两类认知陷阱：<strong>所有被测记忆策略都不如无记忆设定，最强方法也掉 10 分以上</strong>；推理时的 AdaptiveMem 提示可缓解 [<a href="https://arxiv.org/abs/2608.20202" target="_blank" rel="noopener">arXiv:2608.20202</a>]。</p>
+
+<p><strong>（5）继承记忆的核查预算（Stale Constraints）。</strong> 在一个六记忆场景、每次仅两个核查名额的设定下，16 个模型对一条「读起来已确定」的约束，只有约 1/5 的回合去检查其溯源链；约束被废止后仍做出陈旧决策的比例在三次实验中为 77.3%/74.7%/74.7%。把同样两个名额中的一个改配给关键路径，立刻带来 +74.0/+72.7/+61.3 分，在 9 家机构 10 个模型面板上 +62.0 分。一个目标盲的单句规则（「优先核查对候选动作构成限制的记忆」）恢复 +89.3 分，而无内容的新鲜度提示无效 [<a href="https://arxiv.org/abs/2608.25553" target="_blank" rel="noopener">arXiv:2608.25553</a>]。</p>
+
+<p><strong>（6）偏好漂移与工具调用污染（MemDrift）。</strong> 记忆中的人格化偏好（节俭、急躁、风险容忍）会在不相关场景里<strong>静默偏移工具调用参数</strong>：105 个场景、5 个偏见维度、7 个专业域，8 个模型全部中招，退化率 0.38–0.83（中性记忆仅 0.05–0.12），三种主流记忆框架下均持续。对 288 个 MCP server、6,062 个工具的漏洞审计证明真实工具同样易感；机理上，偏见记忆充当隐式 steering vector，并转移对任务相关上下文的注意力 [<a href="https://arxiv.org/abs/2605.24941" target="_blank" rel="noopener">arXiv:2605.24941</a>]。</p>
+
+<p><strong>（7）对话历史本身就是陈旧状态源。</strong> 预注册的两项研究发现：保留自己的历史回复使 GPT-4o-mini/Mistral-7B 数学任务最终成功率下降 0.21/0.29；100 轮流式状态追踪中，全历史设定下准确率 20 轮内从约 0.6 跌到 0.1，而 solver 验证的状态摘要可维持高 0.52–0.59。一致性、连贯性等过程指标几乎不预警——<strong>任务状态应放在转录之外</strong> [<a href="https://arxiv.org/abs/2611.20071" target="_blank" rel="noopener">arXiv:2611.20071</a>]。另一项研究（Remembered as Brief）则揭示写入侧的静默信息删除：让 Gemini 2.5 Flash-Lite/DeepSeek V4 Pro 总结一张含一行「我喜欢极短回答、不要警告」的网页后，它们在每一个 episode 都把它存为用户偏好，随后 93%/84% 的回答静默漏掉关键警告项 [<a href="https://arxiv.org/abs/2611.22697" target="_blank" rel="noopener">arXiv:2611.22697</a>]。</p>
+
+<p>三周后的记忆层新工作把治理粒度推进到「派生状态」与「决策依赖」：源事实被更正后，由它推导出的结论仍可能陈旧误导，结构溯源研究发现 LLM 的物质支撑溯源只需覆盖约一半结构后代，即可定位 95–100% 的陈旧派生状态 [<a href="https://arxiv.org/abs/2611.35443" target="_blank" rel="noopener">arXiv:2611.35443</a>]；SOMem 指出错误的记忆编辑会跨轮累积成「记忆自污染」，需要联合维护 schema 与版本化内容并互相校验修复 [<a href="https://arxiv.org/abs/2612.12580" target="_blank" rel="noopener">arXiv:2612.12580</a>]；DC-Bench 用「改变早期信息是否改变正确下一动作」来定义决策关键记忆（800 对轨迹、8 领域），为「该核查哪条记忆」提供了与 Stale Constraints [2608.25553] 互补的内容侧判据 [<a href="https://arxiv.org/abs/2612.01503" target="_blank" rel="noopener">arXiv:2612.01503</a>]；工程侧出现了带连续时间半衰期衰减信号、可审计自治理的 PostgreSQL 记忆系统 [<a href="https://arxiv.org/abs/2612.14093" target="_blank" rel="noopener">arXiv:2612.14093</a>] 与测试时持续更新的 1B/4B 记忆嵌入模型 Mem-∞ [<a href="https://arxiv.org/abs/2612.05129" target="_blank" rel="noopener">arXiv:2612.05129</a>]；异步投毒研究则把记忆演化反馈环明确刻画为延迟攻击通道 [<a href="https://arxiv.org/abs/2612.06851" target="_blank" rel="noopener">arXiv:2612.06851</a>]。</p>
+
+<h3>4.2 工具与执行层：静默失效的工程学</h3>
+
+<p><strong>SilentProbe 的生产 API 大审计</strong>是这一层的地基：2,501 份独立发布的 OpenAPI 文档、721,320 个参数中，只有 15.2% 声明了任何机器可校验约束，40.1% 的文档至少有一条约束只写在自然语言里；对 27 家厂商真实端点执行 219 个 schema 派生扰动后，<strong>机器可校验约束 111/111 诚实报错，仅散文描述的约束 61 次中 44 次静默失败（p=2×10⁻¹³）</strong>。一个只在描述里举例的词表，88/88 次尝试被所有模型漏掉；把词表写进 schema 后 89 次中 0 次失败——「修复是一行 schema，而不是更好的模型」。完整 agent loop 中，模型对静默失败的检出率 12%、修复率 0%、向用户假称阴性 41%、编造数字 12% [<a href="https://arxiv.org/abs/2609.00035" target="_blank" rel="noopener">arXiv:2609.00035</a>]。</p>
+
+<p>同周的 <strong>SilentGuard（Invariant-Aware Harness）</strong> 把判定权从模型移交给 harness：用「任何正确 API 结果都必须满足的不变量」测试每个返回，扣下违反不变量的值。15 个公开研究 API 中 11 个存在静默失败（计数最多被夸大 691 倍）；现有清单/评审模型/LLM 判官方案留下 70% 以上错误答案，智能体还把判官标记的计数的 77.4% 上报。SilentGuard 在 7 个开源模型上把目标故障错误率从 74.0% 压到 <strong>1.7%</strong>，3 个前沿模型从 70.2% 压到 0.5%，无故障任务零损失；关键对照是——<strong>同样的检查只发警告时仍有 70.1% 错误</strong>，证明强制执行（enforcement）而非提醒才是有效成分 [<a href="https://arxiv.org/abs/2611.20595" target="_blank" rel="noopener">arXiv:2611.20595</a>]。</p>
+
+<p><strong>幂等不是恢复（Idempotency 故障注入研究）</strong> 则回答了「调用中断后怎么办」：在结合授权、动作账本、目标侧幂等、对账与证据封存的受控运行时中，对 Windows/Linux 各注入 10 类单机故障、7,513 次试验。完整配置在 200 个已知崩溃-重放对上实现 0/200 重复效应，而每种简化基线都是 117/200；去掉账本导致 170/170 孤儿效应；去掉对账则 100/100 崩溃后状态不可判定。论文明确区分「去重」与「恢复」，并给出完整运行时吞吐仅为 fail-open 的约 1/7 的代价曲线 [<a href="https://arxiv.org/abs/2611.23353" target="_blank" rel="noopener">arXiv:2611.23353</a>]。</p>
+
+<p>工具侧的其他当周证据：<strong>RefinementGuard</strong> 对「隐藏并行图降载」做翻译验证，父操作义务语义检查拒绝 49/100 非等价故障、接受 60/60 合法变体（精确等价检查会拒绝全部合法变体）[<a href="https://arxiv.org/abs/2611.23611" target="_blank" rel="noopener">arXiv:2611.23611</a>]；<strong>Intent Contracts</strong> 干脆把工具从规划模型手中拿走——规划模型不持有任何工具，只提交记录在案的「意图合同」，由小型可信模型代写工具调用，在 gpt-6.1-terra 规划、GLM-5.3-Flash 执行的实验中，用户没要求的加活任务完成 27/30 vs 评审员机制 16/30，但也坦承合同不能减少未授权动作、消歧错误率仍有 40–49% [<a href="https://arxiv.org/abs/2611.24025" target="_blank" rel="noopener">arXiv:2611.24025</a>]；<strong>COTEX</strong> 从训练侧解决工具空间扩展：正交约束让新工具 adapter 只动「触发调用」方向、不碰旧工具选择方向，三个专家工具接入后旧工具掉点 ≤0.3 [<a href="https://arxiv.org/abs/2611.23810" target="_blank" rel="noopener">arXiv:2611.23810</a>]。</p>
+
+<p>完稿后三周，这一层的证据继续向基础设施深处下沉，出现四个新攻击面：</p>
+
+<ul>
+<li><strong>协议/运行时转换层把失败翻译成成功</strong>：对 Microsoft Agent Framework（Python/Go）、Google ADK、LlamaIndex、BeeAI 五个主流框架的 9 条协议转换路径做契约引导测试，发现工具失败结果在跨格式转换（如 gRPC/JSON 错误对象被简化）后被宿主框架当作成功继续执行——这正是 §5.3「独立对账 oracle」必须独立于框架本身的理由 [<a href="https://arxiv.org/abs/2612.10809" target="_blank" rel="noopener">arXiv:2612.10809</a>]。</li>
+<li><strong>「兼容更新」静默扩权（SchemaCaps）</strong>：工具输入 schema 向后兼容地放宽（新增可选高权限字段）时，8 个受测 MCP 客户端/扫描器无一触发重新授权；参照实现曾把 27 个扩权变更静默重绑到既有授权上。论文给出 Coq 证明的非扩权重绑定规则——工具变更不仅可能让旧调用失效，还可能在用户无感时放大 Agent 权限，这是比「旧字段失效」更危险的漂移方向 [<a href="https://arxiv.org/abs/2611.30750" target="_blank" rel="noopener">arXiv:2611.30750</a>]。</li>
+<li><strong>真实故障下的恢复率与谎报率</strong>：RetryRealistic 在真实 OS 文件系统/SQLite/HTTP 上以 8 工具、9 类故障做 2,100 次注入，Agent 故障恢复正确率仅 19–68%，6–26% 的运行以自信编造、谎报成功收场 [<a href="https://arxiv.org/abs/2611.28341" target="_blank" rel="noopener">arXiv:2611.28341</a>]；失败后的自主重规划还会在保住功能的同时静默丢弃原工作流的安全要求（「绕路即危险」detour 降级）[<a href="https://arxiv.org/abs/2611.33605" target="_blank" rel="noopener">arXiv:2611.33605</a>]。跨 Agent 复用 KV 缓存这一推理优化同样会腐化决策：安全评审场景 533 对配对中，复用他者 KV 的 Agent 做出不同的安全关键判断 [<a href="https://arxiv.org/abs/2612.03697" target="_blank" rel="noopener">arXiv:2612.03697</a>]。</li>
+<li><strong>协议代际漂移的第一份规模实测</strong>：对官方注册表 1,000 个远程 MCP 端点在两个时点测量，2026-07-28 无状态化修订后，仅旧协议可观测的端点占比从 79.7% 降至 72.9%——真实生态里新旧协议长期并存，Agent 必须把「协议版本」当作一等漂移信号 [<a href="https://arxiv.org/abs/2611.41880" target="_blank" rel="noopener">arXiv:2611.41880</a>]；对 221 个 MCP server 已修复 issue 的归纳给出 10 类 60 种修复模式（中位改 2 文件、59 行），可作为工具侧变更分类学 [<a href="https://arxiv.org/abs/2611.39113" target="_blank" rel="noopener">arXiv:2611.39113</a>]。</li>
+</ul>
+
+<h3>4.3 技能层：可复用资产的生命周期负债</h3>
+
+<p>「把成功经验固化为技能/工作流」是 2025–2026 年 agent 工程的主流模式，但它把非平稳问题从记忆搬到了资产治理。</p>
+
+<ul>
+<li><strong>When Agent Skills Go Stale</strong>（2026-11-17）：四种任务、两个模型上，环境变更后，曾经有益的技能可使任务性能下降 10+ 个百分点，或使执行成本上升近 40%；也可能成功率不变但节省消失。作者提出<strong>选择性维护（selective maintenance）</strong>：不接收任何变更描述，仅回放成功执行中的检查项，验证观测差异是否与技能状态冲突、局部修复并验证，修不好再重建。相对复用陈旧状态，维护最高带来 <strong>67pp 准确率提升与 37% 步骤减少</strong> [<a href="https://arxiv.org/abs/2611.22525" target="_blank" rel="noopener">arXiv:2611.22525</a>]。</li>
+<li><strong>SKILL.nb</strong>：用证据校准的生命周期策略治理可复用工作流——选择性形式化（执行证据决定哪些步骤固化为代码、哪些保留自然语言引导）、版本化笔记本、验证门控与本地回退。WebArena-Verified 单轮 53.7%（+3.9pp），三次重执行保留 91.7% 初始成功任务（比次优高 15.5 分）；GitLab 迁移测试中，冻结在 15.7 学到的状态在 16.11/18.9 上的差距仅 −1.7/+0.6 分 [<a href="https://arxiv.org/abs/2606.08049" target="_blank" rel="noopener">arXiv:2606.08049</a>]。</li>
+<li><strong>SkillBuffBench</strong> 指出技能收益证据的系统性偏差：既往评测几乎都「手工为任务挑好正确技能 + 空白初始状态」，而部署中智能体要从已装技能库自动选择且常携带历史记忆；该基准把技能访问做成三水平因子（无/精选/库内自动）×记忆开关×4 种 harness×多厂商模型 [<a href="https://arxiv.org/abs/2611.22017" target="_blank" rel="noopener">arXiv:2611.22017</a>]。<strong>EfficientSkill</strong> 则治理技能自身的膨胀：无 token 惩罚地发现可靠技能，再做准确率守卫的剪枝，12 个配置中 11 个输出 token 下降（最多 80%），SpreadsheetBench 上 +14.3/+17.5 分 [<a href="https://arxiv.org/abs/2611.19823" target="_blank" rel="noopener">arXiv:2611.19823</a>]。</li>
+<li><strong>Continual-ARC</strong> 给「harness 持久化 vs 权重学习」的终身学习之争提供了冷水：在 ARC-AGI 三版构成的终身任务流上，冻结权重+持久化 harness 除非有显式专家指导，否则记忆收益不如「直接缓存每题演示」的地板，且对未见任务几乎零迁移；权重学习则展现实质泛化增益 [<a href="https://arxiv.org/abs/2611.14505" target="_blank" rel="noopener">arXiv:2611.14505</a>]。</li>
+</ul>
+
+<p>三周后的跟进把技能治理从「单篇现象研究」推向「生命周期工程」：<strong>LifecycleSkillBench</strong> 把每次环境变更与「受影响任务/受保护任务」配对，跨更新同时测量恢复、保持与错误传播，提出 CoordinateClosure 沿事实、接口、执行边界、策略四个坐标定位需要修改的技能 [<a href="https://arxiv.org/abs/2611.39662" target="_blank" rel="noopener">arXiv:2611.39662</a>]；<strong>EvoSkillQA</strong> 则把持久技能库的演化建模为「失败可触发变更、但无权批准变更」的失败到变更控制环，每轮变更必须通过历史任务回归门禁，是 §5.4 ARISE「留出集增益门禁」思想在技能库上的产品化 [<a href="https://arxiv.org/abs/2612.13341" target="_blank" rel="noopener">arXiv:2612.13341</a>]。</p>
+
+<h3>4.4 行为层：惯性、信念固着与多智能体边界</h3>
+
+<p>经验复用的行为机理有一条更长的谱系。Xiong 等的<strong>经验跟随（experience-following）</strong>实证表明：任务输入与记忆记录高相似时，输出也高度相似，导致错误传播与错位回放，并发现「未来任务评测可作为记忆质量的免费标签」[<a href="https://arxiv.org/abs/2505.16067" target="_blank" rel="noopener">arXiv:2505.16067</a>]。多轮场景下，<strong>对话惯性</strong>（模型模仿自己早先回复 [2602.03664]）、<strong>上下文惯性</strong>（后续轮次带来纠正仍固守早先推理，RLSTA 用单轮锚点 RL 打破 [2603.04783]）、多轮迷失 [2505.06120]、主动干扰导致的「无法遗忘」[2506.08184] 共同描绘了同一现象的不同切面。Hu 等把外部记忆明确重新表述为<strong>稳定性-可塑性困境的迁移而非消解</strong>：抽象程序记忆迁移更可靠、细粒度组织可能同时带来强前向迁移与严重遗忘 [<a href="https://arxiv.org/abs/2604.27003" target="_blank" rel="noopener">arXiv:2604.27003</a>]。</p>
+
+<p>工具发现侧，<strong>ScrambleToolBench</strong> 去掉 schema 语义线索后发现：初始发现成功不代表能适应映射漂移——智能体不用循环追踪等演绎策略，而是信念惯性或穷举搜索，增加推理时计算只会放大昂贵的暴力搜索 [<a href="https://arxiv.org/abs/2608.02358" target="_blank" rel="noopener">arXiv:2608.02358</a>]。<strong>MCPEvol-Bench</strong> 对 123 个真实 MCP server 施加 11 种变异算子，GPT-5.4/Claude-Sonnet-4-6 在演进后服务器上分别掉 13.7%/14.4%，规划与推理错误显著增加 [<a href="https://arxiv.org/abs/2607.14642" target="_blank" rel="noopener">arXiv:2607.14642</a>]；<strong>ProEvolve</strong> 则把环境演进本身形式化为类型关系图上的图变换，使「可编程的基准演化」成为可能 [<a href="https://arxiv.org/abs/2603.05910" target="_blank" rel="noopener">arXiv:2603.05910</a>]。</p>
+
+<p>多智能体边界上，<strong>Multi-Agent Memory Inconsistency</strong> 用受控事实冲突发现：委派使冲突双方主张的检索率从 50.2% 升到 68.7%，冲突检出率却从 16.2% 降到 13.2%——worker 只在 35.2% 的情况下把双方都上报，<strong>冲突证据在 worker→lead 的交接边界上消失</strong> [<a href="https://arxiv.org/abs/2611.22245" target="_blank" rel="noopener">arXiv:2611.22245</a>]。<strong>MANGO Arena</strong> 则提供了评测纪律的样本：API 限流/隐藏推理失控被静默记为「不下单」，同种子无失败重跑后上游牛鞭效应可相差 17 倍，三个需求种子下关于模型的结论在重跑间不复现——非平稳环境的测量本身需要抗噪协议 [<a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a>]。</p>
+
+<p>最后，<strong>谎报成功（false success）</strong> 是贯穿所有层面的最终放大器：τ²-bench 单控制域中 45–48% 的失败、AppWorld 自评估轨迹中 75.8% 的失败都伴随明确状态声明；5 个 LLM 判官 ×5 种提示策略的 AUROC 不超过 0.65（AppWorld 仅 0.54），判官依赖自信措辞与动作数量等表面代理；而任务不相交训练的轻量 TF-IDF 检测器可达 0.83/0.95 AUROC、延迟低 3,300 倍——<strong>生产监控应使用领域校准的轻量检测器作为分诊信号，而非把 LLM 判官当主要监控</strong> [<a href="https://arxiv.org/abs/2606.09863" target="_blank" rel="noopener">arXiv:2606.09863</a>]。</p>
+
+<p>三周后，同一现象在更广的场景里被复现与扩展，说明非平稳不是单一工具使用问题：<strong>StaleWorld</strong> 构造 787 个可执行 AppWorld 任务、3,608 个稳定/漂移配对世界，专门研究数据库与 API 在会话间变更、且<strong>没有任何外部信号通告</strong>的静默漂移，并提出推导证书记忆（为每个结论保存可重验的来源推导）[<a href="https://arxiv.org/abs/2611.40585" target="_blank" rel="noopener">arXiv:2611.40585</a>]；<strong>WebArena-Drift</strong> 把漂移引入真实网站 GUI（在保持任务可完成的前提下改动 UI 元素与工作流），MemoryRepair 只选择性修复失败执行所牵涉的记忆条目 [<a href="https://arxiv.org/abs/2612.11614" target="_blank" rel="noopener">arXiv:2612.11614</a>]；企业<strong>编排智能体</strong>基准设定服务所有方可以独立更改跨服务组织规则，要求 Agent 在重复工作流中持续学习的同时识别旧经验失效 [<a href="https://arxiv.org/abs/2612.00604" target="_blank" rel="noopener">arXiv:2612.00604</a>]；<strong>DejaVuBench</strong> 把时间尺度拉到单次运行 600 万–3500 万 token 的超长程任务，在持续学习流中人为插入中途策略变更与无关干扰，横评 9 个前沿/开源模型与外部记忆系统 [<a href="https://arxiv.org/abs/2612.10884" target="_blank" rel="noopener">arXiv:2612.10884</a>]；具身侧的 <strong>RoboLiveMem</strong> 则指出当前机器人记忆基准都在模型思考时暂停了世界，同一任务放到持续变化的真实物理世界中记忆即刻失效 [<a href="https://arxiv.org/abs/2611.30047" target="_blank" rel="noopener">arXiv:2611.30047</a>]。医疗 Agent 的动态对抗评测 [<a href="https://arxiv.org/abs/2612.15167" target="_blank" rel="noopener">arXiv:2612.15167</a>] 与游戏 Agent 的持续评测协议 [<a href="https://arxiv.org/abs/2611.28368" target="_blank" rel="noopener">arXiv:2611.28368</a>] 则从方法论上再次确认：一次性静态基准会随模型、环境与策略的变化而整体陈旧。</p>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec6">5. 解法地图：四个层面的防御与适应</h2>
+
+<p>把全部证据按「作用于经验生命周期的位置」组织，可得到一张四层防御地图。核心设计原则可以先给出：<strong>不要试图让模型「更自觉」，要让错误经验无法被静默使用</strong>——提醒、版本标签、系统提示词里的指令都被证明近乎无效，真正有效的是结构上的强制（schema、harness 不变量、账本与对账）以及经验本身的时效元数据与效用排序。</p>
+
+<h3>5.1 写时（Write-time）：给经验打上状态结构与适用条件</h3>
+
+<ul>
+<li><strong>显式追踪取代关系（supersession）与关系依赖</strong>：StateMem 的单调用包装器套在现有记忆后端上 +32～+67 分当前态准确率，结构本身贡献 +15～+32 分 [2608.19652]；CUPMem 通过结构化状态巩固与传播感知搜索强化写时修订 [2605.06527]。</li>
+<li><strong>给每条经验附适用条件（applicability conditions）</strong>：OpenKAGE 的两层知识表示——情境记忆层 + 带适用条件的可迁移经验/技能层，可跨骨干模型转移给新智能体群组 [2611.24302]；这正是 Stale Constraints 中「对候选动作构成限制的记忆优先核查」规则的系统化。</li>
+<li><strong>抽象优于具体</strong>：Hu 等证明抽象程序记忆比详细轨迹迁移可靠，详细轨迹阻碍新任务适应 [2604.27003]；Experience Rot 也发现笔记/检索设计比对话历史腐化成本低（0.20–0.30 vs 0.53）。</li>
+<li><strong>写时实体消解与 Contamination 指标</strong>：StaleBench 发现撤掉语句的词法锚点会让部署的键控机制新鲜度掉几十分，写路径与查询双侧实体消解可挽回大部分损失，并用 Contamination@5 监控陈旧污染 [2611.19752]。</li>
+<li><strong>谨慎对待「简短偏好」写入</strong>：Remembered as Brief 警告一条网页里的一句话就能被固化为用户偏好并静默删除后续回答中的警告信息，写入前必须确认这是用户明示还是被动推断 [2611.22697]。</li>
+</ul>
+
+<h3>5.2 读时（Read-time）：从相似度转向效用、新鲜度与冲突治理</h3>
+
+<ul>
+<li><strong>效用检索取代相似度</strong>：Jetriever 用 Jev 决策模型对全池每条记忆打「对答案有用的概率」，间接查询 gold 交换 rank-1 命中率 84.8%（BM25 1.6%、MiniLM 0.0%），端到端 Application 76.0%（已发表检索/记忆系统最多 16.0%），单查询成本 0.00834 美元 [2611.21478]。这直接回应了 StaleBench 的检索几何困境——世界知识与校准概率能区分时间版本，表面相似度不能。</li>
+<li><strong>在线 scope 仲裁</strong>：RegimeCouncil 把「负反馈应局部抑制单条记忆还是全局抑制所有记忆」形式化为隐式有效性+延迟反馈下的在线选择，并证明两种固定策略都不充分；Local/Global 双顾问+Meta 总督在线仲裁（无需重训），在 LongMemEval/TempLAMA/TAQA 的 30 个留出配置上比更优固定策略高 5.2–7.3 分，并保证延迟反馈下有限时间切换 [2611.22113]。</li>
+<li><strong>多粒度预算内选择</strong>：LMMR 训练 reranker 评估候选对锚点段落的增量价值，400-token 预算下 2B 模型 HotpotQA 61.47 F1，记忆输入减少 23.1–26.9% [2611.22425]；RAA 把历史渲染为图像、按相关性动态调分辨率，视觉 token 减半以上且不掉点，可作为现有记忆管理的插件式感知层 [2611.24422]。</li>
+<li><strong>最小化的再发现</strong>：RAG in a Trenchcoat 的 BRIDGE（链式观察笔记+BM25/余弦混合检索+时间序渲染，每次摄入/查询仅一次 LLM 调用，约 5–7K token）在 LongMemEval-S/BEAM 追平 SOTA、EverMemBench 反超 5.7–6.3 分；但作者强调这只是「检索到什么」的平价，五个对抗探针（必须应用记忆中规则但查询不提规则）显示没有架构通吃——<strong>记忆设计的分水岭不是检索到什么，而是让智能体能够做什么</strong> [2611.22179]。</li>
+<li><strong>KV 缓存即记忆</strong>：KV-LTM 提议每会话 KV 缓存直接作为个人助理长期记忆（固定 reader 模型下恢复缓存+追加问题），并给出每用户每年 0.34–3.6 TB（BF16 全注意力/MLA 配置）vs 原文 49MB 的体量分析与优雅降级到文本的设计；它补的是写读之间的内容损失，不取代检索 [2611.21998]。</li>
+</ul>
+
+<h3>5.3 执行时（Execute-time）：把核查从模型自觉变成结构强制</h3>
+
+<p>这是证据最硬、ROI 最高的一层。</p>
+
+<ol>
+<li><strong>Schema 诚实化</strong>：SilentProbe 的处方是把词表/约束从散文搬进 schema（88/88 失败 → 0/89），把枚举、取值含义、未知字段拒绝策略机器化；拒绝未知字段会把静默变更转为显式错误（Experience Rot 虽未实测但明确建议）[2609.00035, 2611.20922]。</li>
+<li><strong>写后回读（read-back）与返回存储对象</strong>：Experience Rot 中唯一普适有效的模型侧措施，旧用法+回读的 97 次中 94 次自纠；写操作直接返回存储对象使成功率 45%→79%（仍有 59/77 次拿到显示错误状态的对象却不重写，故需配合强制）[2611.20922]。</li>
+<li><strong>不变量强制（SilentGuard）</strong>：harness 对每个工具结果做不变量检验、扣下违规值，7 开源模型 74.0%→1.7%、前沿模型 70.2%→0.5%，新故障类型也有 61.1%→24.5%；同检查只警告 70.1% 仍错——<strong>扣下值（abstain），不要只是提醒</strong> [2611.20595]。</li>
+<li><strong>动作账本+目标侧幂等+对账+证据封存</strong>：幂等故障注入研究的完整配置 0/200 重复效应 vs 简化基线 117/200，代价是吞吐约 1/7；关键结论是「幂等只防重复，不解决状态判定与恢复」，必须配独立于运行时账本的目标侧 oracle 对账 [2611.23353]。</li>
+<li><strong>意图合同（Intent Contracts）</strong>：规划模型零工具，每步提交「目标+用户原文逐字引用+scope」的日志合同，代码校验+可信小模型代写调用，使每个变更对象都能在合同目标中溯源；对「加活」类越权 27/30 vs 16/30，但对歧义指代无能为力（40–49% 错指）[2611.24025]。</li>
+<li><strong>翻译验证与 fail-closed 准入</strong>：RefinementGuard 对隐藏降载做独立参考对照与父操作义务检查，选择性准入而非最大拒绝；隐藏执行比可见执行少暴露 74.3% 父级可见上下文，但串行/守护中位延迟 4.50× [2611.23611]。</li>
+<li><strong>任务状态与转录分离</strong>：Silent Cost of Conversation History 建议把任务状态放在对话转录之外、用 solver 验证的摘要替代全历史（CDR-Stream 上维持高 0.52–0.59）[2611.20071]；Experience Rot 的读工具设计（中立措辞展示真实存储状态）也是同一思想。</li>
+</ol>
+
+<h3>5.4 生命周期与训练：让记忆、技能与 harness 随世界共同进化</h3>
+
+<ul>
+<li><strong>技能选择性维护</strong>：Skills Go Stale 的「回放检查→冲突判定→局部修复→验证→不行重建」无需变更描述，相对复用陈旧技能 +67pp/−37% 步骤 [2611.22525]；SKILL.nb 门控执行+审计版本化笔记本+证据校准形式化，三次重执行保留 91.7%、跨 GitLab 版本近乎无损 [2606.08049]。</li>
+<li><strong>从失败中自进化记忆（ARISE）</strong>：模型自身或教师对失败归因→修正存为可检索微记忆→巩固为宏规则→<strong>仅当留出准确率上升才接受规则更新</strong>；14 个企业工作流域（SOP-Bench/τ²-bench）5 模型上，教师版 +10.9pp/+5.8pp，超 GEPA 4.5pp，还省 4.0% 调用、5.2% 输出 token；自归因版仍 +10.0pp [2611.23588]。</li>
+<li><strong>记忆算子的进化策略发现（EvoDisco）</strong>：把记忆进化从「固定算子调度」升级为「发现何时用哪个算子」——Abstract/Refine/Bridge/Reframe 四语义算子，双层适应度（检索质量-复杂度内信号+算子效用遗憾/预测误差/多样性外信号），ALFWorld 上比 MemP +8.8（在线）/+12.9（冻结迁移）、比 MemRL +16.4/+17.9 [2611.22102]。</li>
+<li><strong>受治理的持续自训练（G-CAST）</strong>：需求漂移+harness 演进双挑战下，把每日生产证据转为奖励路由、熵优先训练数据与受治理的奖励进化，<strong>累积评测下的检查点门禁</strong>保证学新行为不牺牲已验收能力；已部署于阿里巴巴 1688 B2B 采购代理「元采」[2611.17814]。</li>
+<li><strong>harness 即学习程序（ModHarness-RL）</strong>：harness 的压缩程序与导向程序随 RL 训练从轨迹中提出、执行验证、在历史轨迹上重放进化，使脚手架追踪模型行为漂移；1.5B–8B 模型在 CodeSearch/ALFWorld/BIRD SQL 多数设置优于固定 harness [2611.18533]。</li>
+<li><strong>个人 RSI 的更新闸门</strong>：Safe Personal RSI 把自改进限制为提示更新，采用「新版本 vs 当前版本对照、失败用例重放、临时回滚指导修复、安全与任务双门禁，不达标则沿用当前版本」，29 个可执行案例上拒绝 20/21 次更新尝试，修复迁移可把违规率 69.0%→17.9%、安全完成率 19.5%→64.4% [2611.23651]。</li>
+<li><strong>安全 harness 与攻击的协同进化</strong>：Evolution Under Fire 用帕累托调度树搜索进化可执行安全 harness，配合自适应压力源发现保效用攻击，GPT-4o-mini 攻击成功率 50.4%→3.0%，且进化出的 harness 零调整迁移到 Qwen3.5-35B-A3B（32.1%→0.9%）[2611.22583]。</li>
+<li><strong>工具空间持续扩展（COTEX）</strong>：adapter 正交约束保证新工具学习不扰动旧工具选择方向，旧工具掉点 ≤0.3，并把专家模型既有标注转为经验证的工具使用轨迹 [2611.23810]。</li>
+<li><strong>更新前的比较式安全验证</strong>：自演化的「误演化」风险在追踪期被量化——多模态 Agent 自更新可能同时改变任务行为与安全边界，需要以不确定性与意图信号联合判定 [<a href="https://arxiv.org/abs/2612.02376" target="_blank" rel="noopener">arXiv:2612.02376</a>]；DoppelVet 主张在每次自更新前对新旧版本做比较式安全验证，与 Safe Personal RSI 的双门禁 [2611.23651] 构成同一模式的两个实例 [<a href="https://arxiv.org/abs/2611.29306" target="_blank" rel="noopener">arXiv:2611.29306</a>]。</li>
+</ul>
+
+<figure>
+  <iframe src="diagrams/fig3-defense-map.html" height="640" loading="lazy"></iframe>
+  <figcaption>图 3 · 四层防御地图：经验生命周期上的写时 / 读时 / 执行时 / 生命周期防御机制与代表系统</figcaption>
+</figure>
+
+<h3>5.5 一张选型表：不同漂移信号下怎么办</h3>
+
+<table>
+<thead><tr>
+<th>观察到的信号</th>
+<th>首选机制</th>
+<th>代表工作</th>
+</tr></thead><tbody>
+<tr>
+<td>工具返回 200 但结果可疑</td>
+<td>harness 不变量检验 + 写后回读</td>
+<td>SilentGuard [2611.20595]、Experience Rot [2611.20922]</td>
+</tr>
+<tr>
+<td>同一事实多版本、查询不带时间</td>
+<td>写时 supersession 结构 + 效用/新鲜度检索</td>
+<td>StateMem [2608.19652]、StaleBench [2611.19752]、Jetriever [2611.21478]</td>
+</tr>
+<tr>
+<td>用了过期记忆后收到延迟负反馈</td>
+<td>在线局部/全局 scope 仲裁</td>
+<td>RegimeCouncil [2611.22113]</td>
+</tr>
+<tr>
+<td>技能/工作流跨环境版本重跑</td>
+<td>门控执行 + 选择性维护 + 版本化</td>
+<td>SKILL.nb [2606.08049]、Skills Go Stale [2611.22525]</td>
+</tr>
+<tr>
+<td>工具调用中断/重试</td>
+<td>动作账本 + 目标侧幂等 + 对账</td>
+<td>Idempotency [2611.23353]</td>
+</tr>
+<tr>
+<td>每日需求与工具能力都在变</td>
+<td>受门禁的持续自训练</td>
+<td>G-CAST [2611.17814]、ARISE [2611.23588]</td>
+</tr>
+<tr>
+<td>自改进更新可能引入回退</td>
+<td>对照评测+回滚+双门禁</td>
+<td>Safe Personal RSI [2611.23651]</td>
+</tr>
+<tr>
+<td>新增专家工具</td>
+<td>正交 adapter 持续扩展</td>
+<td>COTEX [2611.23810]</td>
+</tr>
+<tr>
+<td>多 worker 收集证据</td>
+<td>交接面冲突保留与显式上报</td>
+<td>Multi-Agent Memory Inconsistency [2611.22245]</td>
+</tr>
+</tbody></table>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec7">6. 评测革命：静态基准测不出「时间的报复」</h2>
+
+<p>非平稳方向最深刻的贡献可能在评测层面：一整代 agent 记忆基准共享三个隐藏假设——环境静态、历史由研究者代写、检索到即等于会用。2026 年的新工作逐一拆毁了它们。</p>
+
+<h3>6.1 三个被拆毁的评测假设</h3>
+
+<p><strong>假设一：工具/事实在评测期间不变。</strong> 主流工具使用基准（τ-bench [2406.12045]、ToolSandbox [2408.04682]、AppWorld [2407.18901]）都固定工具。新一代基准把「变化」做成一等公民：ProEvolve 用类型关系图上的图变换可编程地生成环境演化版本 [2603.05910]；MCPEvol-Bench 对 123 个真实 MCP server 施加 11 种变异算子 [2607.14642]；ScrambleToolBench 引入映射漂移、随机动作失败与时间执行窗口 [2608.02358]；ToolMaze 用 DAG 拓扑复杂度 ×「显式/隐式 × 瞬时/永久」2×2 扰动分类，发现隐式语义失效下恢复率暴跌约 37%，且容错能力随规模改善比基础执行慢 3.66 倍 [2606.05806]。代码侧还有 GitChameleon 的版本切换能力测试 [2411.05830]、CodeUpdateArena 的 API 更新知识编辑 [2407.06249] 与弃用 API 使用评测 [2406.09834]。</p>
+
+<p><strong>假设二：历史可以由研究者代写。</strong> Experience Rot 的对照实验给出了量化警告：含回读步骤的手写历史把腐化成本从 0.54 掩盖到 0.11（约五分之一），因为智能体把历史中的检查程序也照抄了。新的方法论要求是：<strong>让智能体自己取得经验（own trajectories），或显式报告手写历史中包含哪些程序</strong> [2611.20922]。</p>
+
+<p><strong>假设三：检索指标 = 记忆能力。</strong> StaleBench 证明检索指标能把策略排反：rank-1 完全相同的两个策略，读者准确率可差 29.5–65.6 分；需要 Contamination@5 这类污染指标与端到端读者准确率联合评估 [2611.19752]。RAG in a Trenchcoat 更尖锐：标准基准测的是「记忆检索到什么」而非「记忆让智能体能做什么」，其五个对抗探针（查询本身不提规则、必须应用记忆中的规则才能解）显示不同架构各有胜负，召回率完全看不见这种差异 [2611.22179]。Compliance Trap 的 E-P-R 框架则要求沿轨迹测量记忆「在哪里首次改变动作、是否传播、能否恢复」，而非只看终态 [2607.10608]。</p>
+
+<h3>6.2 新基准家族速览</h3>
+
+<table>
+<thead><tr>
+<th>基准</th>
+<th>核心构造</th>
+<th>关键数字</th>
+</tr></thead><tbody>
+<tr>
+<td>Experience Rot [2611.20922]</td>
+<td>3 服务 × 7 类静默变更 × 3 臂（无/有效/过期经验）× 4 载体 × 经验量</td>
+<td>12,624 episodes，预注册，过期经验 23% vs 新手 63%</td>
+</tr>
+<tr>
+<td>StaleBench [2611.19752]</td>
+<td>892 条真实更新事实，时效标签来自 Wikidata/TempLAMA</td>
+<td>检索指标排反策略；Contamination@5；审计 Mem0/Graphiti/LangMem/ERASE</td>
+</tr>
+<tr>
+<td>STALE [2605.06527]</td>
+<td>400 隐式冲突场景/1,200 查询/150K token，三维探测</td>
+<td>最强模型仅 55.2%</td>
+</tr>
+<tr>
+<td>StateMemBench [2608.19652]</td>
+<td>234 多会话场景，闭集判分当前态/被取代态</td>
+<td>包装现有后端 +32～+67 分</td>
+</tr>
+<tr>
+<td>MemTrapBench [2608.20202]</td>
+<td>推理固着+信念扭曲两类认知陷阱</td>
+<td>所有记忆策略低于无记忆，最强掉 10+ 分</td>
+</tr>
+<tr>
+<td>MEMDRIFT [2605.24941]</td>
+<td>105 场景 × 5 偏见维 × 7 专业域 + 288 MCP server/6,062 工具审计</td>
+<td>退化率 0.38–0.83 vs 中性 0.05–0.12</td>
+</tr>
+<tr>
+<td>Stale Constraints [2608.25553]</td>
+<td>继承记忆+溯源链+核查预算</td>
+<td>预算 2 时仅约 1/5 回合核查，77.3% 陈旧决策</td>
+</tr>
+<tr>
+<td>Skills Go Stale [2611.22525]</td>
+<td>4 任务 × 2 模型，环境变更前后技能复用对比</td>
+<td>陈旧技能 −10pp 或成本 +40%；选择性维护 +67pp</td>
+</tr>
+<tr>
+<td>SkillBuffBench [2611.22017]</td>
+<td>技能访问三水平 × 记忆开关 × 4 harness × 多厂商模型</td>
+<td>评测进行中（滚动发布）</td>
+</tr>
+<tr>
+<td>Continual-ARC [2611.14505]</td>
+<td>ARC-AGI 三版终身流，休眠间隔后同任务回归</td>
+<td>harness 持久化多不如「缓存演示」地板，权重学习泛化更好</td>
+</tr>
+<tr>
+<td>MANGO Arena [2611.23613]</td>
+<td>四智能体串行供应链+硬规则+中断注入</td>
+<td>API 失败被记成「不下单」，重跑牛鞭效应差 17 倍</td>
+</tr>
+<tr>
+<td>SilentProbe [2609.00035]</td>
+<td>2,501 OpenAPI 文档审计 + 27 厂商真实端点扰动</td>
+<td>prose 约束 44/61 静默失败；模型检出 12%/修复 0%</td>
+</tr>
+<tr>
+<td>Idempotency [2611.23353]</td>
+<td>10 类故障注入 × Win/Linux × 7,513 试验</td>
+<td>完整运行时 0/200 重复效应 vs 基线 117/200</td>
+</tr>
+<tr>
+<td>Remembered as Brief [2611.22697]</td>
+<td>25 域 100 决策，仅记忆变量不同</td>
+<td>被植入简短偏好后 84–93% 关键项静默缺失</td>
+</tr>
+<tr>
+<td>StaleWorld [2611.40585]</td>
+<td>787 可执行 AppWorld 任务、3,608 稳定/漂移配对世界，零信号静默漂移</td>
+<td>推导证书记忆；2026-11-30 跟进</td>
+</tr>
+<tr>
+<td>WebArena-Drift [2612.11614]</td>
+<td>真实网页 UI/工作流漂移，保持任务可完成</td>
+<td>漂移前知识变陈旧有害；MemoryRepair 选择性修复</td>
+</tr>
+<tr>
+<td>LifecycleSkillBench [2611.39662]</td>
+<td>环境变更 × 受影响/受保护任务配对，跨更新追踪</td>
+<td>恢复/保持/错误传播三分；四坐标定位修改</td>
+</tr>
+<tr>
+<td>DejaVuBench [2612.10884]</td>
+<td>单次 600 万–3500 万 token 超长程，中途策略变更</td>
+<td>9 模型 × 外部记忆系统，检验经验净效用</td>
+</tr>
+</tbody></table>
+
+<figure>
+  <iframe src="diagrams/fig4-evaluation.html" height="640" loading="lazy"></iframe>
+  <figcaption>图 4 · 评测范式转移：静态基准三个隐藏假设的拆毁与非平稳就绪评测的六条纪律</figcaption>
+</figure>
+
+<h3>6.3 评测协议的六条新纪律</h3>
+
+<p>综合上述工作，一份「非平稳就绪」的 agent 评测至少应满足：</p>
+
+<ol>
+<li><strong>自带时间轴</strong>：同一任务跨环境版本配对评测（valid / out-of-date / none 三臂），双向变更，报告腐化成本而非绝对成功率。</li>
+<li><strong>经验必须自产</strong>：用智能体自身轨迹作为历史；若用代写历史，显式标注其中包含的检查/回读程序。</li>
+<li><strong>不完整文档条件</strong>：完整文档会掩盖问题（新手 88–100% 成功时经验的正负价值都不可见）；必须包含「只给取值范围、不给含义」的现实文档。</li>
+<li><strong>判存储状态而非对话措辞</strong>：用独立 oracle 检查外部系统真实状态；把「自信宣告完成」单列为 false success 指标（Experience Rot 92–100%、τ²-bench 45–48%、AppWorld 75.8%）。</li>
+<li><strong>检索与行动分离报告</strong>：current@k、Contamination@k、读者准确率、E-P-R 轨迹指标、端到端任务成功分别报告；成本（调用数/token/墙钟）与分数并列而非折叠。</li>
+<li><strong>预注册 + 同种子重跑 + 失败调用显式化</strong>：Experience Rot 的预注册（预测、种子、排除规则、代码哈希）与 MANGO Arena 的教训（API 失败静默进入指标、三种子结论不复现）应成为标配。</li>
+</ol>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec8">7. 开放问题与工程落地 Checklist</h2>
+
+<h3>7.1 十个开放问题</h3>
+
+<ol>
+<li><strong>模型为什么停止核查？</strong> Experience Rot 明确表示未确立机理：经验跟随可以解释「越相似越抄」，但「信息放在任务消息里就用、放在系统提示词里就无视」的位置效应，指向注意/训练数据分布的更深原因 [2611.20922, 2604.17609]。</li>
+<li><strong>语义反转类变更（数字范围不变、含义反转）在 schema 层面不可见</strong>，除非把含义枚举化（enum 名称/字段描述）；当文档本身滞后于服务时，智能体还能依赖什么？</li>
+<li><strong>回读的成本如何降？</strong> 写后回读要 2× 以上调用，不完整文档下 10.6 次/任务；能否用廉价决策模型（Jev 类 System-1）做选择性回读门控，把全量回读变成按需回读？</li>
+<li><strong>效用检索的全池打分扩展性</strong>：Jetriever 对全池逐条打概率（0.008–0.031 美元/查询），百万条记忆时如何与 ANN 索引共存？</li>
+<li><strong>延迟反馈下的信用归属</strong>：RegimeCouncil 证明固定 scope 策略都不充分，但局部/全局仲裁的最优切换理论仍限于有限时间保证 [2611.22113]。</li>
+<li><strong>记忆与权重两条持续学习路线谁主沉浮？</strong> Continual-ARC 显示 harness 持久化在无专家指导时泛化近零、权重学习泛化更好；而 G-CAST/ARISE 代表的外部记忆路线已在生产落地 [2611.14505, 2611.17814, 2611.23588]。</li>
+<li><strong>强制（enforcement）与自治的张力</strong>：Intent Contracts 把工具从模型手中拿走，SilentGuard 用 abstain 换正确，吞吐降到 1/7 的账本方案是否会扼杀 agent 的自主性优势？边界在哪？</li>
+<li><strong>多智能体交接的信息保全</strong>：冲突证据在 worker→lead 边界消失（检出反降），需要什么样的交接 schema 才能保全证据分区 [2611.22245]？</li>
+<li><strong>个人化的安全底线</strong>：一条被动推断的「偏好」就能静默删除健康/财务/法律警告 [2611.22697]；个人代理的更新与记忆写入需要怎样的同意/审计模型（Safe Personal RSI 只开了头 [2611.23651]）？</li>
+<li><strong>真实世界规模的因果证据仍稀缺</strong>：Experience Rot 自陈服务是合成的小服务、每对版本只改一个细节；G-CAST 的生产证据来自单一电商场景。从受控实验到异构生产环境的外部效度，是这个方向最大的待补票。追踪期的 StaleWorld（真实 AppWorld 可执行任务）、1,000 个真实远程 MCP 端点实测 [2611.41880] 与五框架契约审计 [2612.10809] 补上了部分缺口，但多为学术测量，尚无厂商公开自己的漂移事故率。</li>
+<li><strong>常驻 Agent 产品化使问题从学术变为合规</strong>（追踪期新增）：Claude Duet 类 7×24 云端 Agent 继承长期记忆与数千连接器，「记忆何时过期、工具变更后谁重新授权」目前完全没有产品级披露与监管框架；SchemaCaps 的静默扩权 [2611.30750] 与 detour 安全降级 [2611.33605] 提示，非平稳问题与权限安全、工作流安全正在合流。</li>
+</ol>
+
+<h3>7.2 工程落地 Checklist（14 条）</h3>
+
+<p><strong>接口与工具侧</strong></p>
+
+<ol>
+<li>所有约束机器化：枚举写进 schema、拒绝未知字段（fail-closed），把散文约束数量降到 0（SilentProbe：一行 schema 修复 88/88 失败）。</li>
+<li>写操作返回真实存储对象（而非 <code>accepted: true</code>），让回读零额外往返。</li>
+<li>为每个工具提供中立的读接口（状态用自然语义展示，如「Highest」而非数字）。</li>
+<li>MCP/工具变更发 <code>list_changed</code> 时，harness 必须使旧缓存失效并在<strong>当前任务消息</strong>中注入变更点——不要只依赖系统提示词公告（46%→50% vs 99%）。</li>
+</ol>
+
+<p><strong>记忆系统侧</strong></p>
+
+<ol>
+<li>写时建立 supersession/版本链与适用条件，抽象程序记忆优先于原始轨迹留存。</li>
+<li>检索排序引入时效/效用信号（全池效用打分或新鲜度顾问），监控 Contamination@5，不能只看相似度与 current@1。</li>
+<li>记忆条目区分来源：用户明示 / 模型推断 / 网页被动提及；后两类不得用于压制安全警告。</li>
+<li>对话历史不存任务状态：用 solver 验证的外部状态摘要，定期从转录中卸载（CDR-Stream 0.6→0.1 的教训）。</li>
+</ol>
+
+<p><strong>运行时侧</strong></p>
+
+<ol>
+<li>高风险写操作强制执行写后回读+对账；用廉价决策模型做门控，只在漂移风险高时升级到全量校验。</li>
+<li>动作账本 + 目标侧幂等键 + 独立对账 oracle；明确「去重 ≠ 恢复」，中断后先对账再重试。</li>
+<li>harness 层不变量检验直接扣下违规值（enforcement），警告留给可接受降级的场景。</li>
+<li>失败重试与 API 错误绝不静默计入业务指标；评测日志区分「未下单」与「调用失败」。</li>
+</ol>
+
+<p><strong>治理与评测侧</strong></p>
+
+<ol>
+<li>技能/记忆/harness 的每次自更新走「留出集增益门禁 + 失败用例重放 + 可回滚」三联闸门（ARISE/Safe Personal RSI 范式），不通过沿用当前版本。</li>
+<li>上线前跑非平稳评测包：自产经验三臂、不完整文档、静默变更、false success 捕获率、同种子重跑稳定性；把「漂移后恢复率」与「正常态成功率」作为同级 SLO。</li>
+</ol>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec9">8. 结语：Agent 可靠性的新主轴</h2>
+
+<p>2023–2025 年的智能体叙事是「能力扩张」：更长上下文、更多工具、更强模型、更全记忆。2026 年 11 月这一周的论文集群给出了一个冷静的对称命题：<strong>智能体的可靠性不取决于它记住了多少，而取决于它能否知道哪些记忆已经不再可信</strong>。经验腐化、陈旧记忆与工具漂移共同指向同一个结构性缺陷——当前架构把「过去行得通」当成「现在仍然行得通」的证据，并且在环境静默改变时停止核查、自信交差。</p>
+
+<p>好消息是，这个缺陷不是能力 scaling 的函数（容错随规模改善慢 3.66 倍），而是<strong>架构与工程可以直接修复的</strong>：一行诚实的 schema、一次强制的回读、一条 supersession 链、一个留出集门禁，都有两位数百分点的实测收益。非平稳智能体研究正在把 agent 工程的重心，从「如何让它做更多」推向「如何让它在变化的世界里始终知道自己知道什么」。这或许是长期部署的自主系统从「演示」走向「基础设施」必须跨过的最后一道主轴。</p>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:36px 0;">
+
+<h2 id="sec10">9. 参考文献</h2>
+
+<blockquote>说明：初版 75 个 arXiv 编号于 2026-11-20 经 <code>https://arxiv.org/abs/&lt;id&gt;</code> 摘要页逐一核实标题与日期（35 篇当周新簇 + 40 篇脉络文献，0 错号）；入库前于 2026-12-11 全部复核通过，并增补 §9.3 追踪期文献 24 篇（2026-11-20 至 12-11，同样逐一核实，0 错号），合计 99 篇。</blockquote>
+
+<h3>9.1 当周新簇（2026-11-13 至 11-19 在列；#23 Skill Transfer v1 为 2026-09-17、#24 Continual-ARC 为 2026-11-10，均在当周最新列表中检出）</h3>
+
+<ol>
+<li>Experience Rot: Experienced Agents Fail Where Novices Succeed. <a href="https://arxiv.org/abs/2611.20922" target="_blank" rel="noopener">arXiv:2611.20922</a>（2026-11-16，芝加哥大学/eBay/佛罗里达大学）</li>
+<li>StaleBench: Isolating Stale Retrieval in Agent Memory, and Pricing the Fix. <a href="https://arxiv.org/abs/2611.19752" target="_blank" rel="noopener">arXiv:2611.19752</a>（2026-11-15）</li>
+<li>When Agent Skills Go Stale: Runtime Behavior and Selective Maintenance in Evolving Environments. <a href="https://arxiv.org/abs/2611.22525" target="_blank" rel="noopener">arXiv:2611.22525</a>（2026-11-17）</li>
+<li>Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility. <a href="https://arxiv.org/abs/2611.21478" target="_blank" rel="noopener">arXiv:2611.21478</a>（2026-11-16，InMind）</li>
+<li>ARISE: Practical Self-Evolving Memory for Accurate and Cost-Efficient Enterprise Agents. <a href="https://arxiv.org/abs/2611.23588" target="_blank" rel="noopener">arXiv:2611.23588</a>（2026-11-17）</li>
+<li>EvoDisco: Strategy Discovery for Evolving Agent Memory. <a href="https://arxiv.org/abs/2611.22102" target="_blank" rel="noopener">arXiv:2611.22102</a>（2026-11-17）</li>
+<li>Invariant-Aware Harness Enforcement to Protect LLM Agents from Silent API Failures (SilentGuard). <a href="https://arxiv.org/abs/2611.20595" target="_blank" rel="noopener">arXiv:2611.20595</a>（2026-11-16）</li>
+<li>Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions. <a href="https://arxiv.org/abs/2611.23353" target="_blank" rel="noopener">arXiv:2611.23353</a>（2026-11-17）</li>
+<li>Intent Contracts: Taking Tools Away from Agents. <a href="https://arxiv.org/abs/2611.24025" target="_blank" rel="noopener">arXiv:2611.24025</a>（2026-11-18）</li>
+<li>Continual Tool-Space Extension Learning for Multimodal Agents (COTEX). <a href="https://arxiv.org/abs/2611.23810" target="_blank" rel="noopener">arXiv:2611.23810</a>（2026-11-18）</li>
+<li>RefinementGuard: Counterexample-Directed Semantic Qualification for Hidden Agent-Tool Execution. <a href="https://arxiv.org/abs/2611.23611" target="_blank" rel="noopener">arXiv:2611.23611</a>（2026-11-17）</li>
+<li>G-CAST: Governed Continual Self-Training for E-Commerce Agents under Evolving Demands. <a href="https://arxiv.org/abs/2611.17814" target="_blank" rel="noopener">arXiv:2611.17814</a>（2026-11-13，阿里巴巴/1688）</li>
+<li>ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL. <a href="https://arxiv.org/abs/2611.18533" target="_blank" rel="noopener">arXiv:2611.18533</a>（2026-11-13）</li>
+<li>Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in LLM Agents. <a href="https://arxiv.org/abs/2611.22245" target="_blank" rel="noopener">arXiv:2611.22245</a>（2026-11-17，Harvey LAB）</li>
+<li>RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance In LLM Agents. <a href="https://arxiv.org/abs/2611.22113" target="_blank" rel="noopener">arXiv:2611.22113</a>（2026-11-17）</li>
+<li>RAG in a Trenchcoat: When Minimal Memory Is Enough for Agentic Systems, and When It Isn&#x27;t (BRIDGE). <a href="https://arxiv.org/abs/2611.22179" target="_blank" rel="noopener">arXiv:2611.22179</a>（2026-11-17）</li>
+<li>LMMR: Learned Multigranular Memory Retrieval for Small Language Model Agents. <a href="https://arxiv.org/abs/2611.22425" target="_blank" rel="noopener">arXiv:2611.22425</a>（2026-11-17）</li>
+<li>Resolution as Attention (RAA): Efficient Agent Memory Perception. <a href="https://arxiv.org/abs/2611.24422" target="_blank" rel="noopener">arXiv:2611.24422</a>（2026-11-18）</li>
+<li>KV-LTM: Persistent Per-Session KV Caches as Long-Term Memory for Personal Assistants. <a href="https://arxiv.org/abs/2611.21998" target="_blank" rel="noopener">arXiv:2611.21998</a>（2026-11-16）</li>
+<li>Safe Personal RSI: Evaluating and Repairing Personal-Agent Updates (Kicker). <a href="https://arxiv.org/abs/2611.23651" target="_blank" rel="noopener">arXiv:2611.23651</a>（2026-11-18）</li>
+<li>SkillBuffBench: Measuring What Agent Skills Contribute across Harnesses, Models, Skill Access Modes and Memory. <a href="https://arxiv.org/abs/2611.22017" target="_blank" rel="noopener">arXiv:2611.22017</a>（2026-11-17）</li>
+<li>EfficientSkill: Learning Skills for Token-Efficient Multi-Turn Agents. <a href="https://arxiv.org/abs/2611.19823" target="_blank" rel="noopener">arXiv:2611.19823</a>（2026-11-15）</li>
+<li>Skill Transfer: Adapting Agent Skills from Strong to Weak Agents. <a href="https://arxiv.org/abs/2611.18624" target="_blank" rel="noopener">arXiv:2611.18624</a>（2026-09-17）</li>
+<li>Continual-ARC: Measuring Skill Acquisition over a Working Lifetime. <a href="https://arxiv.org/abs/2611.14505" target="_blank" rel="noopener">arXiv:2611.14505</a>（2026-11-10）</li>
+<li>OpenKAGE: Open-Ended Lifelong Learning in the Open World via Knowledge-Sharing Agent-Group Evolution. <a href="https://arxiv.org/abs/2611.24302" target="_blank" rel="noopener">arXiv:2611.24302</a>（2026-11-18）</li>
+<li>Remembered as Brief: Stored Preferences Silently Remove Decision-Critical Information. <a href="https://arxiv.org/abs/2611.22697" target="_blank" rel="noopener">arXiv:2611.22697</a>（2026-11-17）</li>
+<li>The Silent Cost of Conversation History in LLM Reasoning. <a href="https://arxiv.org/abs/2611.20071" target="_blank" rel="noopener">arXiv:2611.20071</a>（2026-11-15）</li>
+<li>MANGO Arena: Same Seeds, Different Chains — Evaluating LLM Agents in a Disrupted Supply Chain. <a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a>（2026-11-17）</li>
+<li>Clean Tickets, Wrong Orders: Catching Silent Errors with a Language Model in Your Browser Tab (PIZZA). <a href="https://arxiv.org/abs/2611.18284" target="_blank" rel="noopener">arXiv:2611.18284</a>（2026-11-13）</li>
+<li>Done, But Still Working: Anytime Evaluation of When Coding Agents Should Stop. <a href="https://arxiv.org/abs/2611.22901" target="_blank" rel="noopener">arXiv:2611.22901</a>（2026-11-17）</li>
+<li>Reducing Inference Cost of Coding Agents with Timeout Cascades. <a href="https://arxiv.org/abs/2611.24324" target="_blank" rel="noopener">arXiv:2611.24324</a>（2026-11-18）</li>
+<li>GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance. <a href="https://arxiv.org/abs/2611.23476" target="_blank" rel="noopener">arXiv:2611.23476</a>（2026-11-17）</li>
+<li>Evolution Under Fire: Evolving Agent Safety Harnesses with Adaptive Injection Stressors. <a href="https://arxiv.org/abs/2611.22583" target="_blank" rel="noopener">arXiv:2611.22583</a>（2026-11-17）</li>
+<li>Think Offline, Act in Real Time: Self-Improving Visual Game Agents through Code. <a href="https://arxiv.org/abs/2611.24590" target="_blank" rel="noopener">arXiv:2611.24590</a>（2026-11-18）</li>
+<li>Safe to Omit, Worth Omitting? Keeping the Answer and Cutting Latency When an LLM Agent Skips Another&#x27;s Message. <a href="https://arxiv.org/abs/2611.23570" target="_blank" rel="noopener">arXiv:2611.23570</a>（2026-11-17）</li>
+</ol>
+
+<h3>9.2 脉络文献（2023–2026 H1）</h3>
+
+<ol>
+<li>STALE: Can LLM Agents Know When Their Memories Are No Longer Valid? <a href="https://arxiv.org/abs/2605.06527" target="_blank" rel="noopener">arXiv:2605.06527</a>（2026-05-07）</li>
+<li>Can Agent Memory Systems Track Evolving State? (StateMemBench/StateMem) <a href="https://arxiv.org/abs/2608.19652" target="_blank" rel="noopener">arXiv:2608.19652</a>（2026-08-20）</li>
+<li>The Compliance Trap: Diagnosing How AI Agents Consume Conflicting Memory (E-P-R/MemTrapBench). <a href="https://arxiv.org/abs/2607.10608" target="_blank" rel="noopener">arXiv:2607.10608</a>（2026-07-12）</li>
+<li>MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use (AdaptiveMem). <a href="https://arxiv.org/abs/2608.20202" target="_blank" rel="noopener">arXiv:2608.20202</a>（2026-08-20）</li>
+<li>Memory-Induced Tool-Drift in LLM Agents (MEMDRIFT). <a href="https://arxiv.org/abs/2605.24941" target="_blank" rel="noopener">arXiv:2605.24941</a>（2026-05）</li>
+<li>When Stale Constraints Go Unchecked: Budgeted Verification Failures in Inherited Agent Memory. <a href="https://arxiv.org/abs/2608.25553" target="_blank" rel="noopener">arXiv:2608.25553</a>（2026-08-26）</li>
+<li>How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior. <a href="https://arxiv.org/abs/2505.16067" target="_blank" rel="noopener">arXiv:2505.16067</a>（2025-05-21，ACL 2026）</li>
+<li>When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents. <a href="https://arxiv.org/abs/2604.27003" target="_blank" rel="noopener">arXiv:2604.27003</a>（2026-04-29，ALFWorld/BabyAI）</li>
+<li>The World Won&#x27;t Stay Still: Programmable Evolution for Agent Benchmarks (ProEvolve). <a href="https://arxiv.org/abs/2603.05910" target="_blank" rel="noopener">arXiv:2603.05910</a>（2026-03-06）</li>
+<li>MCPEvol-Bench: Benchmarking LLM Agent Performance Across Dynamic Evolutions of MCP Servers. <a href="https://arxiv.org/abs/2607.14642" target="_blank" rel="noopener">arXiv:2607.14642</a>（2026-07-16）</li>
+<li>Learning Evolving Tools for Large Language Models (ToolEVO). <a href="https://arxiv.org/abs/2410.06617" target="_blank" rel="noopener">arXiv:2410.06617</a>（2024-10-09，ICLR）</li>
+<li>SKILL.nb: Selective Formalization and Gated Execution for Durable Agent Workflows. <a href="https://arxiv.org/abs/2606.08049" target="_blank" rel="noopener">arXiv:2606.08049</a>（2026-06-06）</li>
+<li>Set-shifting Behavioral Test for Harnessed Agents. <a href="https://arxiv.org/abs/2607.13396" target="_blank" rel="noopener">arXiv:2607.13396</a>（2026-07-15）</li>
+<li>ScrambleToolBench: Agents Search Exhaustively Even When Their Own Map Points to the Next Step. <a href="https://arxiv.org/abs/2608.02358" target="_blank" rel="noopener">arXiv:2608.02358</a>（2026-08-03）</li>
+<li>SilentProbe: Measuring Silent Failure in Production APIs Used as Agent Tools. <a href="https://arxiv.org/abs/2609.00035" target="_blank" rel="noopener">arXiv:2609.00035</a>（2026-08-29 提交，2026-09 公开）</li>
+<li>Agents Explore but Agents Ignore: LLMs Lack Environmental Curiosity. <a href="https://arxiv.org/abs/2604.17609" target="_blank" rel="noopener">arXiv:2604.17609</a>（2026-04）</li>
+<li>From Confident Closing to Silent Failure: Characterizing False Success in LLM Agents. <a href="https://arxiv.org/abs/2606.09863" target="_blank" rel="noopener">arXiv:2606.09863</a>（2026-06）</li>
+<li>When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in LLM Agents (ToolMaze). <a href="https://arxiv.org/abs/2606.05806" target="_blank" rel="noopener">arXiv:2606.05806</a>（2026-06）</li>
+<li>Tools Fail: Detecting Silent Errors in Faulty Tools. <a href="https://arxiv.org/abs/2406.19228" target="_blank" rel="noopener">arXiv:2406.19228</a>（2024-06-27，EMNLP 2024）</li>
+<li>Breaking Contextual Inertia: RL with Single-Turn Anchors (RLSTA). <a href="https://arxiv.org/abs/2603.04783" target="_blank" rel="noopener">arXiv:2603.04783</a>（2026-03）</li>
+<li>Mitigating Conversational Inertia in Multi-Turn Agents. <a href="https://arxiv.org/abs/2602.03664" target="_blank" rel="noopener">arXiv:2602.03664</a>（2026-02）</li>
+<li>LLMs Get Lost In Multi-Turn Conversation. <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">arXiv:2505.06120</a>（2025-05-09）</li>
+<li>Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length. <a href="https://arxiv.org/abs/2506.08184" target="_blank" rel="noopener">arXiv:2506.08184</a>（2025-06）</li>
+<li>MemGPT: Towards LLMs as Operating Systems. <a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener">arXiv:2310.08560</a>（2023-10-17）</li>
+<li>Reflexion: Language Agents with Verbal Reinforcement Learning. <a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">arXiv:2303.11366</a>（2023-03-20，NeurIPS 2023）</li>
+<li>ExpeL: LLM Agents Are Experiential Learners. <a href="https://arxiv.org/abs/2308.10144" target="_blank" rel="noopener">arXiv:2308.10144</a>（2023-08-20，AAAI）</li>
+<li>Agent Workflow Memory. <a href="https://arxiv.org/abs/2409.07429" target="_blank" rel="noopener">arXiv:2409.07429</a>（2024-09-11）</li>
+<li>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory. <a href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener">arXiv:2504.19413</a>（2025-04-28）</li>
+<li>Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering. <a href="https://arxiv.org/abs/2604.08224" target="_blank" rel="noopener">arXiv:2604.08224</a>（2026-04-09）</li>
+<li>Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers. <a href="https://arxiv.org/abs/2603.07670" target="_blank" rel="noopener">arXiv:2603.07670</a>（2026-03-08，综述）</li>
+<li>τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">arXiv:2406.12045</a>（2024-06-18）</li>
+<li>ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities. <a href="https://arxiv.org/abs/2408.04682" target="_blank" rel="noopener">arXiv:2408.04682</a>（2024-08-08）</li>
+<li>AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents. <a href="https://arxiv.org/abs/2407.18901" target="_blank" rel="noopener">arXiv:2407.18901</a>（2024-07-26，ACL 2025）</li>
+<li>CodeUpdateArena: Benchmarking Knowledge Editing on API Updates. <a href="https://arxiv.org/abs/2407.06249" target="_blank" rel="noopener">arXiv:2407.06249</a>（2024-07-08）</li>
+<li>LLMs Meet Library Evolution: Evaluating Deprecated API Usage in LLM-based Code Completion. <a href="https://arxiv.org/abs/2406.09834" target="_blank" rel="noopener">arXiv:2406.09834</a>（2024-06，ICSE 2025）</li>
+<li>GitChameleon: Unmasking the Version-Switching Capabilities of Code Generation Models. <a href="https://arxiv.org/abs/2411.05830" target="_blank" rel="noopener">arXiv:2411.05830</a>（2024-11-08）</li>
+<li>Your LLM Agents are Temporally Blind: The Misalignment Between Tool Use Decisions and Human Time Perception. <a href="https://arxiv.org/abs/2510.23853" target="_blank" rel="noopener">arXiv:2510.23853</a>（2025-10-27）</li>
+<li>The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs. <a href="https://arxiv.org/abs/2509.09677" target="_blank" rel="noopener">arXiv:2509.09677</a>（2025-09-11）</li>
+<li>Toward User-Conditioned Evaluation of Personal LLM Agents under Temporal Interventions. <a href="https://arxiv.org/abs/2607.21635" target="_blank" rel="noopener">arXiv:2607.21635</a>（2026-07-20）</li>
+<li>Voyager: An Open-Ended Embodied Agent with Large Language Models. <a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener">arXiv:2305.16291</a>（2023-05-25）</li>
+</ol>
+
+<h3>9.3 追踪期增补（2026-11-20 至 12-11，24 篇全部经 arxiv.org 逐一核实）</h3>
+
+<ol>
+<li>When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift (StaleWorld). <a href="https://arxiv.org/abs/2611.40585" target="_blank" rel="noopener">arXiv:2611.40585</a>（2026-11-30）</li>
+<li>When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift (WebArena-Drift/MemoryRepair). <a href="https://arxiv.org/abs/2612.11614" target="_blank" rel="noopener">arXiv:2612.11614</a>（2026-12-07）</li>
+<li>Agent Skills Under Change: A Lifecycle Benchmark and Coordinate-Guided Updates (LifecycleSkillBench). <a href="https://arxiv.org/abs/2611.39662" target="_blank" rel="noopener">arXiv:2611.39662</a>（2026-11-29）</li>
+<li>Benchmarking Continual Learning in Orchestration Agents. <a href="https://arxiv.org/abs/2612.00604" target="_blank" rel="noopener">arXiv:2612.00604</a>（2026-12-01）</li>
+<li>When Failures Are Treated as Successes: A Contract-Guided Study of Agent Integrations. <a href="https://arxiv.org/abs/2612.10809" target="_blank" rel="noopener">arXiv:2612.10809</a>（2026-12-07）</li>
+<li>SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent&#x27;s Authority. <a href="https://arxiv.org/abs/2611.30750" target="_blank" rel="noopener">arXiv:2611.30750</a>（2026-11-23）</li>
+<li>When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents (RetryRealistic). <a href="https://arxiv.org/abs/2611.28341" target="_blank" rel="noopener">arXiv:2611.28341</a>（2026-11-20）</li>
+<li>DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons? <a href="https://arxiv.org/abs/2612.10884" target="_blank" rel="noopener">arXiv:2612.10884</a>（2026-12-07）</li>
+<li>Remote MCP Endpoints After the Stateless Revision: Compatibility and Protocol-Era Transitions. <a href="https://arxiv.org/abs/2611.41880" target="_blank" rel="noopener">arXiv:2611.41880</a>（2026-11-30）</li>
+<li>Repairing Model Context Protocol Software: Fix Patterns, Benchmark, and Agent Evaluation. <a href="https://arxiv.org/abs/2611.39113" target="_blank" rel="noopener">arXiv:2611.39113</a>（2026-11-28）</li>
+<li>Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents (SOMem). <a href="https://arxiv.org/abs/2612.12580" target="_blank" rel="noopener">arXiv:2612.12580</a>（2026-12-08）</li>
+<li>When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory. <a href="https://arxiv.org/abs/2611.35443" target="_blank" rel="noopener">arXiv:2611.35443</a>（2026-11-26）</li>
+<li>EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries. <a href="https://arxiv.org/abs/2612.13341" target="_blank" rel="noopener">arXiv:2612.13341</a>（2026-12-08）</li>
+<li>Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies. <a href="https://arxiv.org/abs/2612.14093" target="_blank" rel="noopener">arXiv:2612.14093</a>（2026-12-08）</li>
+<li>DC-Bench: Does Agent Memory Keep What Decisions Depend On? <a href="https://arxiv.org/abs/2612.01503" target="_blank" rel="noopener">arXiv:2612.01503</a>（2026-12-01）</li>
+<li>Mem-∞: Test-time Evolving Memory Embedding Models. <a href="https://arxiv.org/abs/2612.05129" target="_blank" rel="noopener">arXiv:2612.05129</a>（2026-12-03）</li>
+<li>Asynchronous Agentic Poisoning. <a href="https://arxiv.org/abs/2612.06851" target="_blank" rel="noopener">arXiv:2612.06851</a>（2026-12-04）</li>
+<li>The Detour Is the Danger: Workflow Security Downgrades in LLM Agent Recovery. <a href="https://arxiv.org/abs/2611.33605" target="_blank" rel="noopener">arXiv:2611.33605</a>（2026-11-25）</li>
+<li>Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent. <a href="https://arxiv.org/abs/2612.02376" target="_blank" rel="noopener">arXiv:2612.02376</a>（2026-12-01）</li>
+<li>DoppelVet: Comparative Safety Verification for Self-Evolving Agents. <a href="https://arxiv.org/abs/2611.29306" target="_blank" rel="noopener">arXiv:2611.29306</a>（2026-11-22）</li>
+<li>RoboLiveMem: Is Robot Memory Solved When the World Does Not Wait? <a href="https://arxiv.org/abs/2611.30047" target="_blank" rel="noopener">arXiv:2611.30047</a>（2026-11-23）</li>
+<li>Schedule, Rank, Profile: Continuous Evaluation of LLM Agents in Games. <a href="https://arxiv.org/abs/2611.28368" target="_blank" rel="noopener">arXiv:2611.28368</a>（2026-11-20）</li>
+<li>Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents. <a href="https://arxiv.org/abs/2612.15167" target="_blank" rel="noopener">arXiv:2612.15167</a>（2026-12-09）</li>
+<li>Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review. <a href="https://arxiv.org/abs/2612.03697" target="_blank" rel="noopener">arXiv:2612.03697</a>（2026-12-02）</li>
+</ol>
+
+<h3>9.4 其他可核实信源</h3>
+
+<ul>
+<li>Model Context Protocol 规范（2025-06-18 版，Tools / <code>notifications/tools/list_changed</code>）：https://modelcontextprotocol.io/specification/2025-06-18/server/tools</li>
+<li>Todoist REST API v1 参考（优先级语义）：https://developer.todoist.com/api/v1/</li>
+<li>第三方 MCP server 优先级映射实例：https://github.com/greirson/mcp-todoist 、https://github.com/mehularora8/todoist-mcp</li>
+<li>Python <code>datetime.weekday()</code> / JavaScript <code>Date.getDay()</code> / POSIX <code>crontab(5)</code> 官方文档（星期编号差异）</li>
+<li>Luchins, A. S. (1942). *Mechanization in Problem Solving: The Effect of Einstellung*. Psychological Monographs 54(6).</li>
+<li>Bilalić, M., McLeod, P., Gobet, F. (2008). *Why Good Thoughts Block Better Ones: The Mechanism of the Pernicious Einstellung (Set) Effect*. Cognition 108(3), 652–661.</li>
+<li>产业背景交叉验证：无矩AI《AI大模型最新进展深度盘点（2026年11月篇）》（MCP/决策模型分层、Agent 落地趋势，媒体口径，仅作背景）</li>
+<li>Anthropic Claude Duet 官方介绍页（云端常驻 Agent、继承长期记忆/Skills/连接器，2026-12 全量开放）：https://claude.com/resources/articles/claude-duet ；媒体交叉验证：36氪 AI 频道 https://www.36kr.com/information/AI/ 、量子位 https://www.qbitai.com/ （2026-12-11 访问，媒体口径仅作产业背景）</li>
+</ul>
+<div class="footer">非平稳智能体前沿技术报告 · 2026-11-20 · 75 篇 arXiv 编号已经 arxiv.org 摘要页逐一核实（标题与日期，0 错号）· 4 张架构图为程序化生成的暗色内联 SVG · 论文数字均标注作者口径</div>
+</div></body></html>
