@@ -1,2 +1,3 @@
 {"date":"2026-12-01","slug":"2026-12-01-cfa-content-free-anchors","title":"用随机 token 锚住能力：CFA 如何解决 RL 后训练的隐性遗忘","arxiv_ids":["2611.39202"]}
 {"date":"2026-12-02","slug":"2026-12-02-cram-energy-reasoning","title":"42毫秒学会推理：CRAM用1985年的能量模型把循环推理模型甩开1000倍","arxiv_ids":["2611.17309"]}
+{"date":"2026-12-11","slug":"2026-12-11-loopbit-low-bit-looped-llm","title":"LoopBit：不到2比特1.42GB的三值循环LLM，让循环学会求精而非重复","arxiv_ids":["2612.15928","2610.02185"]}
