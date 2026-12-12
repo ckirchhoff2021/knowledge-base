@@ -7,3 +7,4 @@
 | 2026-12-01 | RL后训练/抗遗忘 | [用随机 token 锚住能力：CFA 如何解决 RL 后训练的隐性遗忘](2026-12-01-cfa-content-free-anchors/report.md) | 单域 RL 后训练在平均分掩盖下静默崩塌尾部能力（最差 −67%），随机 token 锚点 + Fisher 加权 embedding-MMD 无需真实数据即可压到 −10% 以内 |
 | 2026-12-02 | 新架构/能量模型推理 | [42 毫秒学会推理：CRAM 用 1985 年的能量模型把循环推理模型甩开 1000 倍](2026-12-02-cram-energy-reasoning/report.md) | 可学习 Hopfield–Tank 能量 + 松弛搜索，7.7K 参数、42ms 训练即在数独/迷宫满分，推理 FLOPs 最高省 282 倍，并警示循环模型基准平凡化 |
 | 2026-12-11 | 极致压缩/循环Transformer/后训练 | [LoopBit：1.42 GB 三值循环 LLM，让循环学会"求精"而非"重复"](2026-12-11-loopbit-low-bit-looped-llm/report.md) | 稠密4B蒸馏为<2bit循环模型，递归rank-16修正+门控下界防"循环=重复"，冻结三值核心仅RL训练16-bit循环，AIME 22.7→33.5、文件体积不变 |
+| 2026-12-12 | 后训练/自蒸馏/推理效率 | [自蒸馏为什么会把推理"练废"：OPSD 思维崩塌的自动化解释](2026-12-12-opsd-thinking-collapse/report.md) | 在策略自蒸馏是认知意义上的"自动化"：模型自己的rollout作特权上下文最毒，推理砍半、ZebraLogic XL准确率38%→5%，跨域随难度放大，并继承对恶意上下文的信任 |
