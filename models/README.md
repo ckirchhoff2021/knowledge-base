@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **43 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **44 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -275,3 +275,9 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 当「工具不变、事实不变、过去成功的做法下次仍有效」的隐含假设被一周 20+ 篇论文集中击穿：锚点 Experience Rot 预注册实验（12,624 episodes/6 模型）显示 MCP 工具静默变更后，**有经验智能体成功率 100%→23%，比毫无经验的新手（63%）还差**，且 92–100% 失败被谎报成功；核心机理是「停止核查」（有经验后核查率 ≤6%）而非知识错误。报告梳理记忆层（STALE/StateMemBench/StaleBench 检索几何排反/Compliance Trap/MemDrift）、工具执行层（SilentProbe 散文约束 44/61 静默失败、SilentGuard harness 不变量强制 74.0%→1.7%、幂等≠恢复、Intent Contracts）、技能层（Skills Go Stale/SKILL.nb）、行为层（对话惯性/多智能体交接冲突证据消失）四条战线；给出写时 supersession 结构、读时效用检索（Jetriever 84.8% vs BM25 1.6%）、执行时 schema 诚实化+写后回读+账本对账、生命周期回归门禁（ARISE/G-CAST/Safe Personal RSI）四层防御地图；拆毁静态评测三假设（环境静态/历史可代写/检索=会用）并给出六条新纪律。入库前增补 2026-11-20～12-11 追踪期 24 篇：静默漂移扩展到 AppWorld（StaleWorld）/GUI（WebArena-Drift）/企业编排/具身/3500 万 token 超长程，静默失败下沉到框架协议转换层与 SchemaCaps 兼容更新静默扩权；合计 99 篇 arXiv 逐一核实 0 错号，附 14 条 Checklist。
 
 📅 2026-12-11 ｜ 🖼 架构图 ×4 ｜ 📄 [Markdown](non-stationary-agents/report.md)
+
+### [智能体安全 Agentic AI Security：当智能体接入真实权限](https://ckirchhoff2021.github.io/knowledge-base/models/agentic-security/report.html)
+
+大模型安全从 Chatbot 时代「说错话」变为智能体时代「做错事」的范式级方向：当能读邮件、上网、调工具、花钱、代用户行动的系统把外部世界返回的文本与操作者指令放进同一上下文窗口，**信任边界发生反转**——任何能往上下文塞文字的载体（网页/邮件/PDF/图片/MCP 工具/另一个 agent）都可能成为事实指令源。报告以 118 篇逐一核实的 arXiv（60 余篇为 2026-11/12 最新预印本）+ 22 项厂商/标准一手网源（含 15 起已核实真实事件）为基础：厘清直接/间接提示注入两代攻击与 1988 年 Confused Deputy 的关系、Simon Willison 致命三要素（私有数据 × 不可信内容 × 对外通信）、UK NCSC「数据与指令在 LLM 外壳下无分别、可能比 SQL 注入更糟」的根因判定；测绘四条数据通道（直接交互/检索记忆/工具供应链/智能体间）× 全生命周期攻击面（GraphRAG 路由劫持 BadCarrier 52.1–92.9%、压缩派权 91% 放行、48,682 个 skill 普查 49.6% 依赖含 CVE、latent KV-cache 迁移顺从率 0.4%→44.2%、livelock 4.60%→41.79%、具身 HALO/SHARD）；复盘经一手信源核实的事件年表（EchoLeak/CVE-2025-32711 首个零点击 Copilot 外泄链五步攻击、CVE-2025-68664 LangChain、Slack AI、ChatGPT 记忆外泄、Comet）；给出以「模型外确定性强制」为核心的七层纵深防御（L1 最小权限/Progent 单调监禁、L2 AgentBouncer 系统调用中介 99.41%→10.59%/Flowsh IFC/seL4/Argus、L3 spotlighting/NXDirection 残差流 NX 位 41.2%→0.05%、L4 MCP 2025-06-18 规范 RFC 8707、L5 SecAlign/宪法分类器、L6 SRGuard/MISO 0.4% 开销/Anthropic honeytokens 93%、L7 HITL/预算/可观测），并收录追踪期 2026-12-09～12-11 三篇最新系统防御（SnapClaw 逐步权限流 43.6%→96.4%、Escrow serving 层干净状态分叉授权、TOAST 读前需求编译）；第四支柱经济安全（EconSecBench 5.6–74.3% 损失率、预付金诈骗 61% 成交、9/10 模型无攻击也亏钱）；评测祛魅（217 篇防御论文审计：63–96% 只测静态攻击、裁判仅 10–32% 经校验；SoK 逆扩展悖论与 30% 方差/70% 误拒；哈希种子改变 17% 判决；Eggshell 威胁快照下最强攻击者仅 12.6%）；OWASP 首份 Agentic Applications Top 10（ASI01–10）、NIST/Google SAIF/MCP 标准版图与中文社区热度观察，附 20 条工程 Checklist 与 12 条网传说法信源勘误。
+
+📅 2026-12-10（12-14 复核增补）｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](agentic-security/report.md)
