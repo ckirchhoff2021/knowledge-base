@@ -4,3 +4,4 @@
 {"date":"2026-12-12","slug":"2026-12-12-opsd-thinking-collapse","title":"自蒸馏为什么会把推理\"练废\"：OPSD 思维崩塌的自动化解释","arxiv_ids":["2612.17319"]}
 {"date":"2026-12-13","slug":"2026-12-13-pixelprobe-generators-think-in-words","title":"生成器是用像素思考的吗？PixelProbe拆解图像/视频生成模型的推理幻觉","arxiv_ids":["2612.17285","2509.23951"]}
 {"date":"2026-12-14","slug":"2026-12-14-aot-codec-shortcut","title":"时间之箭可以作弊：视频与世界模型靠压缩伪影猜出视频正放还是倒放","arxiv_ids":["2612.17284"]}
+{"date":"2026-12-15","slug":"2026-12-15-treecode-attention","title":"把天体物理搬进注意力：Treecode Attention用多极展开把256k长上下文解码提速7.37倍","arxiv_ids":["2612.18616"]}
