@@ -6,3 +6,4 @@
 {"date":"2026-12-14","slug":"2026-12-14-aot-codec-shortcut","title":"时间之箭可以作弊：视频与世界模型靠压缩伪影猜出视频正放还是倒放","arxiv_ids":["2612.17284"]}
 {"date":"2026-12-15","slug":"2026-12-15-treecode-attention","title":"把天体物理搬进注意力：Treecode Attention用多极展开把256k长上下文解码提速7.37倍","arxiv_ids":["2612.18616"]}
 {"date":"2026-12-16","slug":"2026-12-16-dreamprint-world-model-provenance","title":"DreamPrint：给世界模型埋一个胎记——如何证明一个智能体在我的世界模型里训练过？","arxiv_ids":["2612.22953"]}
+{"date": "2026-12-17", "slug": "2026-12-17-weight-space-icrl", "title": "让上下文模型直接\"吐出\"一个策略：Weight-Space ICRL 把控制延迟压低47–60倍", "arxiv_ids": ["2612.24990"]}
