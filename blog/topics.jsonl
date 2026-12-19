@@ -8,3 +8,4 @@
 {"date":"2026-12-16","slug":"2026-12-16-dreamprint-world-model-provenance","title":"DreamPrint：给世界模型埋一个胎记——如何证明一个智能体在我的世界模型里训练过？","arxiv_ids":["2612.22953"]}
 {"date": "2026-12-17", "slug": "2026-12-17-weight-space-icrl", "title": "让上下文模型直接\"吐出\"一个策略：Weight-Space ICRL 把控制延迟压低47–60倍", "arxiv_ids": ["2612.24990"]}
 {"date":"2026-12-18","slug":"2026-12-18-weight-space-sampling","title":"不靠掷骰子、靠换模型：权重空间采样把温度旋钮装进了LLM的参数里","arxiv_ids":["2612.27227"]}
+{"date":"2026-12-19","slug":"2026-12-19-prefix-cache-thrashing","title":"一分钟流量洪峰如何让LLM智能体服务瘫痪到运行结束：Prefix-Cache Thrashing的稳定性阈值与准入控制","arxiv_ids":["2612.29390","2611.02543"]}
