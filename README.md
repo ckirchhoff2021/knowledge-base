@@ -37,6 +37,7 @@
 | [稀疏注意力 Sparse Attention](https://ckirchhoff2021.github.io/knowledge-base/models/sparse-attention/report.html) | NSA/MoBA/MSA 三代演进 | 2026-11-03 |
 | [MoE 稀疏混合专家](https://ckirchhoff2021.github.io/knowledge-base/models/moe-architecture/report.html) | 容量与计算解耦 | 2026-10-22 |
 | [扩散语言模型 DLM](https://ckirchhoff2021.github.io/knowledge-base/models/diffusion-language-models/report.html) | 非自回归生成新范式 | 2026-10-11 |
+| [循环 Transformer Looped Transformers](https://ckirchhoff2021.github.io/knowledge-base/models/looped-transformers/report.html) | 权重共享深度、GLM-5.4 循环旗舰 | 2026-12-21 |
 
 **训练与算法**
 

@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **44 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **45 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -35,6 +35,12 @@
 当语言模型不再只从左往右写：掩码/多项/score-entropy/连续潜空间四条技术路线、Block-AR 工程外壳与采样压缩，覆盖 LLaDA、Mercury、DiffusionGemma 等系统实测。
 
 📅 2026-10-11 ｜ 🖼 架构图 ×4 ｜ 📄 [Markdown](diffusion-language-models/report.md)
+
+### [循环 Transformer Looped Transformers：把深度变成推理时的旋钮](https://ckirchhoff2021.github.io/knowledge-base/models/looped-transformers/report.html)
+
+权重共享深度（recurrent depth）：把同一 Transformer 块在残差流上迭代 R 次，深度从训练期常量变成运行时变量。从 Universal Transformer/Giannou 可计算性理论到 2025-02 Ouro/RINS 十亿级预训练，再到 2026-11 智谱 GLM-5.4（750B、28 层循环两次、首个循环架构商业旗舰）与 MoLT；覆盖 φ=0.46 循环等价指数、k 层循环 L 次≈kL 层、稀疏层为何是规模化关键、改造基座 vs 从零预训练三路线、残差爆炸/写回控制/过度思考稳定性三论、KV 共享与自投机解码把延迟压到持平、Looped-MoE/扩散/视觉/VLA/驾驶跨域扩散，以及「少跑循环即越狱」（能力保 89%、有害遵从率 3.8%→27.4%）的深度-安全耦合。基于 116 篇逐一核实 arXiv + GLM 官方博客/HN/MoLT 仓一手信源。
+
+📅 2026-12-21 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](looped-transformers/report.md)
 
 ---
 
