@@ -10,3 +10,4 @@
 {"date":"2026-12-18","slug":"2026-12-18-weight-space-sampling","title":"不靠掷骰子、靠换模型：权重空间采样把温度旋钮装进了LLM的参数里","arxiv_ids":["2612.27227"]}
 {"date":"2026-12-19","slug":"2026-12-19-prefix-cache-thrashing","title":"一分钟流量洪峰如何让LLM智能体服务瘫痪到运行结束：Prefix-Cache Thrashing的稳定性阈值与准入控制","arxiv_ids":["2612.29390","2611.02543"]}
 {"date":"2026-12-20","slug":"2026-12-20-ma-bptt-differentiable-world-models","title":"在想象中训练两千个机器人：MA-BPTT用可微世界模型把多智能体信用分配变成求导题","arxiv_ids":["2612.29267"]}
+{"date":"2026-12-21","slug":"2026-12-21-ttt-memory-divergence-collapse","title":"记忆会在单次前向传播中爆掉，也会安静地变蠢：深度TTT记忆的发散与静默塌缩","arxiv_ids":["2612.29065","2505.23735"]}
