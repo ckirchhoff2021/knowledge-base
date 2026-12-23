@@ -12,3 +12,4 @@
 {"date":"2026-12-20","slug":"2026-12-20-ma-bptt-differentiable-world-models","title":"在想象中训练两千个机器人：MA-BPTT用可微世界模型把多智能体信用分配变成求导题","arxiv_ids":["2612.29267"]}
 {"date":"2026-12-21","slug":"2026-12-21-ttt-memory-divergence-collapse","title":"记忆会在单次前向传播中爆掉，也会安静地变蠢：深度TTT记忆的发散与静默塌缩","arxiv_ids":["2612.29065","2505.23735"]}
 {"date":"2026-12-22","slug":"2026-12-22-solo-offline-agent-rl","title":"不建环境、不跑沙箱：SOLO把智能体日志变成找茬游戏，用离线轨迹做在线RL","arxiv_ids":["2612.31328"]}
+{"date":"2026-12-23","slug":"2026-12-23-lr-jepa-language-world-model","title":"让语言模型先想象再下笔：LR-JEPA把世界模型搬进推理链","arxiv_ids":["2612.35332"]}
