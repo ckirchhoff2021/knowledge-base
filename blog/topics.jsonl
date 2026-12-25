@@ -14,3 +14,4 @@
 {"date":"2026-12-22","slug":"2026-12-22-solo-offline-agent-rl","title":"不建环境、不跑沙箱：SOLO把智能体日志变成找茬游戏，用离线轨迹做在线RL","arxiv_ids":["2612.31328"]}
 {"date":"2026-12-23","slug":"2026-12-23-lr-jepa-language-world-model","title":"让语言模型先想象再下笔：LR-JEPA把世界模型搬进推理链","arxiv_ids":["2612.35332"]}
 {"date":"2026-12-24","slug":"2026-12-24-focalrl-long-horizon-credit-assignment","title":"别再给整条轨迹打同一个分：FocalRL把信用分配精确到智能体的致命一步","arxiv_ids":["2612.37570"]}
+{"date":"2026-12-25","slug":"2026-12-25-async-rl-node-balance","title":"异步 RL 怎么做才对：先平衡节点，再限制陈旧度","arxiv_ids":["2612.39594","1707.06347","2501.12599"]}
