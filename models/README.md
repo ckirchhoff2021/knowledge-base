@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **45 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **46 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -287,3 +287,9 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 大模型安全从 Chatbot 时代「说错话」变为智能体时代「做错事」的范式级方向：当能读邮件、上网、调工具、花钱、代用户行动的系统把外部世界返回的文本与操作者指令放进同一上下文窗口，**信任边界发生反转**——任何能往上下文塞文字的载体（网页/邮件/PDF/图片/MCP 工具/另一个 agent）都可能成为事实指令源。报告以 118 篇逐一核实的 arXiv（60 余篇为 2026-11/12 最新预印本）+ 22 项厂商/标准一手网源（含 15 起已核实真实事件）为基础：厘清直接/间接提示注入两代攻击与 1988 年 Confused Deputy 的关系、Simon Willison 致命三要素（私有数据 × 不可信内容 × 对外通信）、UK NCSC「数据与指令在 LLM 外壳下无分别、可能比 SQL 注入更糟」的根因判定；测绘四条数据通道（直接交互/检索记忆/工具供应链/智能体间）× 全生命周期攻击面（GraphRAG 路由劫持 BadCarrier 52.1–92.9%、压缩派权 91% 放行、48,682 个 skill 普查 49.6% 依赖含 CVE、latent KV-cache 迁移顺从率 0.4%→44.2%、livelock 4.60%→41.79%、具身 HALO/SHARD）；复盘经一手信源核实的事件年表（EchoLeak/CVE-2025-32711 首个零点击 Copilot 外泄链五步攻击、CVE-2025-68664 LangChain、Slack AI、ChatGPT 记忆外泄、Comet）；给出以「模型外确定性强制」为核心的七层纵深防御（L1 最小权限/Progent 单调监禁、L2 AgentBouncer 系统调用中介 99.41%→10.59%/Flowsh IFC/seL4/Argus、L3 spotlighting/NXDirection 残差流 NX 位 41.2%→0.05%、L4 MCP 2025-06-18 规范 RFC 8707、L5 SecAlign/宪法分类器、L6 SRGuard/MISO 0.4% 开销/Anthropic honeytokens 93%、L7 HITL/预算/可观测），并收录追踪期 2026-12-09～12-11 三篇最新系统防御（SnapClaw 逐步权限流 43.6%→96.4%、Escrow serving 层干净状态分叉授权、TOAST 读前需求编译）；第四支柱经济安全（EconSecBench 5.6–74.3% 损失率、预付金诈骗 61% 成交、9/10 模型无攻击也亏钱）；评测祛魅（217 篇防御论文审计：63–96% 只测静态攻击、裁判仅 10–32% 经校验；SoK 逆扩展悖论与 30% 方差/70% 误拒；哈希种子改变 17% 判决；Eggshell 威胁快照下最强攻击者仅 12.6%）；OWASP 首份 Agentic Applications Top 10（ASI01–10）、NIST/Google SAIF/MCP 标准版图与中文社区热度观察，附 20 条工程 Checklist 与 12 条网传说法信源勘误。
 
 📅 2026-12-10（12-14 复核增补）｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](agentic-security/report.md)
+
+### [Mathocalypse：AI 数学大爆发——当大模型批量产出前沿定理](https://ckirchhoff2021.github.io/knowledge-base/models/ai-math-frontier/report.html)
+
+2026 年下半年，前沿模型开始**批量产出研究级、乃至千禧年/世纪级数学定理**，Scott Aaronson 将 2026-10-06 称为「数学史上最重大的日子之一」并命名为 **Mathocalypse**。报告以 openai/math 仓库本地快照的逐文件统计为一手底座（**756 篇手稿 / 381 个结果族 / 约 42% 头条结果带 Lean 形式化**、约 4,000 题、平均每题 3 小时 Pro thinking；Comparator 462 对双盲挑战、formalization.yaml 203 sources/299 main_results/三标准公理白名单、Apache-2.0、自动锁定外部 PR），梳理横跨复杂性/TCS、代数几何、数论、组合、分析、拓扑、数学物理等 16 个学科的结果谱系（UGC、L=RL=BPL、整数乘法 < n log n、ETH 为假、ω=9/4、VP≠VNP、强多项式 LP 答 Smale 第九问、奇异四维球面、Schanuel/abc/Beal、广义 RH、BSD），并完整复盘 10-07「一个符号错误撤 3 修 14」的撤回勘误机制。第二条主线是 Anthropic 员工 Alpöge 用未发布 Claude 模型宣布证明 RH（约 1,700 万行 Lean，Lean FRO/Mathlib Initiative 次日认证）与 12 月双方在 abc/Vojta/ERH 上的正面竞速、Sutherland 对 41 条陈述的**八重内核核验**（100,327 模块/14,579,190 行/282,317 个混淆码重命名）、故意混淆 Lean 引发的谴责信与 12-19 道歉。报告深入认识论/信用危机：五层证据栈（单内核证书→多内核机器验证→独立人工审计→独立数学复用→人类理解重构）、「形式有效 vs 陈述忠实（翻译忠实性一般不可判定）」、恒真谓词独立审计、可理解性危机（千万行 Leanslop 几天被压到约 7 万行）、优先权/署名真空；并用 Binder 的 zbMATH 量化（top-100 半年解决 32→41 个、超 1992–2025 总和、约 96× 历史速率、约 \$100 算力替代约 \$3 万人类研究时间）给出经济学量纲。技术谱系从 IMO 2025 夺金管线、Seed-Prover/DeepSeek-Prover-V2 到研究级 agent（Moonshine/ProofCouncil/Stellar Colosseum）与直接消费 Mathocalypse 语料的审计/反哺工作（What the Machine Invented、Riemann-8K），并专节祛魅（专用 agent 是否必需、反 AI 极端立场）。与既有 formal-theorem-proving（Lean agent 工程）、ai-scientist（科研自动化）明确切分：本篇锚点是**事件本身、结果谱系、验证栈与共同体认识论**。基于 50 篇逐一核实 arXiv（0 错号，关键 12 篇二次独立抽查）+ 17 项一手网源（仓库/Aaronson 两篇全文/Lean FRO/Sutherland/谴责信/HN/SciAm/BI）。
+
+📅 2026-12-26 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](ai-math-frontier/report.md)

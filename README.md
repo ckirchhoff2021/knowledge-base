@@ -92,6 +92,7 @@
 | [浏览器智能体 Web Agents](https://ckirchhoff2021.github.io/knowledge-base/models/web-agent/report.html) | DOM vs 视觉接地/WebArena·BrowseComp/多轮 RL/评测祛魅/服务端 RCE 安全/Operator 收敛 | 2026-12-03 |
 | [非平稳智能体 Non-Stationary Agents](https://ckirchhoff2021.github.io/knowledge-base/models/non-stationary-agents/report.html) | 经验腐化/陈旧记忆/工具静默漂移/谎报成功/harness 不变量强制/四层防御/非平稳评测纪律 | 2026-12-11 |
 | [智能体安全 Agentic AI Security](https://ckirchhoff2021.github.io/knowledge-base/models/agentic-security/report.html) | 信任反转/间接提示注入/致命三要素/四通道攻击面/EchoLeak/七层纵深防御/经济安全/评测祛魅 | 2026-12-14 |
+| [Mathocalypse：AI 数学大爆发](https://ckirchhoff2021.github.io/knowledge-base/models/ai-math-frontier/report.html) | openai/math 756 手稿/381 族/Lean 形式化/RH 与 Alpöge-Claude 竞速/Comparator 双盲/八重核验/撤回勘误/认识论危机 | 2026-12-26 |
 
 ## 🌱 生活方法论
 
