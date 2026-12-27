@@ -16,3 +16,4 @@
 {"date":"2026-12-24","slug":"2026-12-24-focalrl-long-horizon-credit-assignment","title":"别再给整条轨迹打同一个分：FocalRL把信用分配精确到智能体的致命一步","arxiv_ids":["2612.37570"]}
 {"date":"2026-12-25","slug":"2026-12-25-async-rl-node-balance","title":"异步 RL 怎么做才对：先平衡节点，再限制陈旧度","arxiv_ids":["2612.39594","1707.06347","2501.12599"]}
 {"date":"2026-12-26","slug":"2026-12-26-cdlm-solver-16-step-diffusion-lm","title":"不重训、16次调用生成1024 token：CDLM-Solver重写连续扩散语言模型的采样逻辑","arxiv_ids":["2612.41338"]}
+{"date":"2026-12-27","slug":"2026-12-27-crema-async-rl-stability","title":"CREMA：不要重要性比率、不要路由器回放，异步LLM RL如何做到200步不崩","arxiv_ids":["2612.40955","2609.20807"]}
