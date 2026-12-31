@@ -20,3 +20,4 @@
 {"date":"2026-12-28","slug":"2026-12-28-looped-weight-space-programming","title":"让 LLM 把算法直接写进权重：循环权重空间编程，2 万参数解出 10 万×10 万迷宫","arxiv_ids":["2612.41432"]}
 {"date":"2026-12-29","slug":"2026-12-29-looped-kv-reader-writer","title":"好的读缓存者可能是糟糕的写缓存者：循环LM的KV读写耦合","arxiv_ids":["2612.41143","2510.25741","2611.05234"]}
 {"date":"2026-12-30","slug":"2026-12-30-constant-share-rsi","title":"自我改进的 AI 该在何时收手？Constant Share 给出递归自我改进的算力最优分配律","arxiv_ids":["2612.45343","2507.19457","2612.45300"]}
+{"date":"2026-12-31","slug":"2026-12-31-echocua-cua-speculation","title":"EchoCUA：让电脑操作智能体在「打字」和「等屏幕」上都不再浪费时间","arxiv_ids":["2612.47105","2404.07972","2305.09781"]}
