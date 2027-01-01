@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **46 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **47 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -293,3 +293,9 @@ MCP、A2A 与 AGENTS.md 三大互联标准的分层关系：工具接入、Agent
 2026 年下半年，前沿模型开始**批量产出研究级、乃至千禧年/世纪级数学定理**，Scott Aaronson 将 2026-10-06 称为「数学史上最重大的日子之一」并命名为 **Mathocalypse**。报告以 openai/math 仓库本地快照的逐文件统计为一手底座（**756 篇手稿 / 381 个结果族 / 约 42% 头条结果带 Lean 形式化**、约 4,000 题、平均每题 3 小时 Pro thinking；Comparator 462 对双盲挑战、formalization.yaml 203 sources/299 main_results/三标准公理白名单、Apache-2.0、自动锁定外部 PR），梳理横跨复杂性/TCS、代数几何、数论、组合、分析、拓扑、数学物理等 16 个学科的结果谱系（UGC、L=RL=BPL、整数乘法 < n log n、ETH 为假、ω=9/4、VP≠VNP、强多项式 LP 答 Smale 第九问、奇异四维球面、Schanuel/abc/Beal、广义 RH、BSD），并完整复盘 10-07「一个符号错误撤 3 修 14」的撤回勘误机制。第二条主线是 Anthropic 员工 Alpöge 用未发布 Claude 模型宣布证明 RH（约 1,700 万行 Lean，Lean FRO/Mathlib Initiative 次日认证）与 12 月双方在 abc/Vojta/ERH 上的正面竞速、Sutherland 对 41 条陈述的**八重内核核验**（100,327 模块/14,579,190 行/282,317 个混淆码重命名）、故意混淆 Lean 引发的谴责信与 12-19 道歉。报告深入认识论/信用危机：五层证据栈（单内核证书→多内核机器验证→独立人工审计→独立数学复用→人类理解重构）、「形式有效 vs 陈述忠实（翻译忠实性一般不可判定）」、恒真谓词独立审计、可理解性危机（千万行 Leanslop 几天被压到约 7 万行）、优先权/署名真空；并用 Binder 的 zbMATH 量化（top-100 半年解决 32→41 个、超 1992–2025 总和、约 96× 历史速率、约 \$100 算力替代约 \$3 万人类研究时间）给出经济学量纲。技术谱系从 IMO 2025 夺金管线、Seed-Prover/DeepSeek-Prover-V2 到研究级 agent（Moonshine/ProofCouncil/Stellar Colosseum）与直接消费 Mathocalypse 语料的审计/反哺工作（What the Machine Invented、Riemann-8K），并专节祛魅（专用 agent 是否必需、反 AI 极端立场）。与既有 formal-theorem-proving（Lean agent 工程）、ai-scientist（科研自动化）明确切分：本篇锚点是**事件本身、结果谱系、验证栈与共同体认识论**。基于 50 篇逐一核实 arXiv（0 错号，关键 12 篇二次独立抽查）+ 17 项一手网源（仓库/Aaronson 两篇全文/Lean FRO/Sutherland/谴责信/HN/SciAm/BI）。
 
 📅 2026-12-26 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](ai-math-frontier/report.md)
+
+### [极限低比特与端侧前沿智能 Sub-2-Bit：当智能以比特计](https://ckirchhoff2021.github.io/knowledge-base/models/sub-2-bit-on-device/report.html)
+
+2026 年 12 月下旬两条 HN 头版在 72 小时内合流：Epoch AI 测得能装进 48GB MacBook Pro 的开源模型追平前沿平均滞后 **11.2 个月**（CI 9.8–12.2，且差距一度扩大到 16.2 个月），Fermion **Neutrino-2** 把 26.4B 循环推理模型 Inkling-2-Mini 压到 **4.8GB（11×）**、M5 Air 投机 102.1 tok/s、9 基准均值保留 98.8%。报告系统梳理 sub-2-bit 全栈：第一性原理（解码内存带宽墙、三值把乘法退化为加减、log₂3≈1.585 比特、名义/有效/磁盘比特三本账）、2016 TWN→BitNet/BitLinear→2B4T/Falcon-E→a4.8 的十年谱系；原生 QAT（STE、Hadamard、全二值/稀疏协同）与 PTQ（显著权重 PB-LLM/BiLLM、旋转不相干 QuIP#、低秩/多平面 NanoQuant sub-1-bit、码本、CAT-Q 512 样本 60h 转 235B）两条路线；five-trit 1.625/BITCOS 1.485 微格式与 FP4/NVFP4/MX 标准化；2026 产品潮（Majorana-1 1.716/1.5bpw Apache-2.0、Bonsai 2.5 27B 1.76bpw stock llama.cpp、LookAtMyQuant/Unsloth/腾讯 Hy-MT）；T-MAC/bitnet.cpp LUT 内核、Apple ANE BaseRT、移动 NPU 整数管线、FPGA/PIM/RISC-V 三值指令；低比特 KV（TaSQ/MeltKV/LoopVQ/Fermion-KV 131K 仅 6.3GB）与三值投机解码；VLA/语音/嵌入端侧外溢。祛魅四证：Linger and Lose 知识容量仅剩 6%、Saying Not Knowing 罕见词定义掉 20–67%、Lost in bf16 cast GSM8K 58.79%→0.78%、LoopBit 低比特长链推理崩塌（core 86%/AIME 29%），并给出 20 条落地 Checklist。与 inference-optimization（云端栈/≥4bit）、looped-transformers 明确切分。132 篇 arXiv 逐一核实（0 错号，12 月新簇二次抽查）+ 12 项一手网源（Epoch/Fermion/HF 模型卡/HN）。
+
+📅 2027-01-01 ｜ 🖼 架构图 ×5 ｜ 📄 [Markdown](sub-2-bit-on-device/report.md)
