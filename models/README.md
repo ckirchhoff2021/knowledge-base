@@ -1,6 +1,6 @@
 # 🧠 大模型技术报告
 
-大模型与后训练方向的论文分析，共 **47 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
+大模型与后训练方向的论文分析，共 **48 个话题**。每个话题为自包含文件夹（`.md` 源文件 + 精排 `.html` + `diagrams/`），按方向分为四组。
 
 ---
 
@@ -93,6 +93,12 @@
 2026-11 单周十余篇新论文集中爆发的新范式：以「概念地图（WSL 底座 × WSP 能力形态 × RSI 系统闭环）」统摄，梳理 Gödel Machine × MAML/超网络 × ROME/MEMIT 三脉合流；权重空间学习 WSU/WSR/WSG 三维与权重对称群（神经元置换、注意力 GL 对称、头置换；图元网络 Graph Metanetwork、UWE 跨架构编码）；WSP 三大支柱（读 / 局部编辑 / 从零手工设定权重，WSP-Scope 仅改 1023 参数使 MATH-500 +29.45 分）与同周成熟的怀疑论（局部算术+数据集记忆、计算而非权重访问、架构天花板）；RSI 双循环与 L0–L3 分级、Darwin Gödel Machine（SWE-bench 20→50%）、运行时自改进 Exo/BOXBOX、产业落地百度 ERNIE Evolve（昆仑芯 P800 生成速度 623.6%）、Conitzer 安全博弈与权限守恒，附 14 条落地 Checklist。
 
 📅 2026-11-10 ｜ 🖼 架构图 ×4 ｜ 📄 [Markdown](self-improving-ai/report.md)
+
+### [权重空间编程第二季：从「火花」到工程学科——复现潮、祛魅运动、基准化与安全攻防](https://ckirchhoff2021.github.io/knowledge-base/models/weight-space-programming/report.html)
+
+self-improving-ai 的严格续篇（文献截止线 2026-11-08 之后）。2026-11-02 MIT CSAIL 博客《Sparks of Weight-Space Programming》登 HN 头版（2,971 分/627 评论），两个月内 arXiv 同短语论文达 110 篇。复现潮确认核心结果（Opus 5.5 预注册复现把 Qwen3.5-0.8B MATH-500 从 6.7% 提到 58.1%、零样本写出 1.48M 参数围棋网络胜率 85–94%），祛魅运动同时划清边界：「读权重」主要依赖输入层指纹与数据集先验（保留输入层重训后三编辑器全认错），头条编辑增益 93% 可由关闭 thinking 复现、rank-one LP 可被简单排序非劣效替代、对 GRPO 对照裁定其本质是格式与终止修复——WSP 是「释放已有能力」而非写入新能力。五张基准考卷（IWIBench/WeightBench/OpenWSP/WEBench/Bench the Weights，14 个 30B–550B 开源模型无一全能）完成能力测绘；工程栈成型（闭式 FWSP、wsp-compiler 零前向 0.962 分、wsp_toolkit MCP 标准库、NeuralOS 运行时、NeuroCRISPR/ModelRx）；应用铺满机器人/自动驾驶/生物医学/量子电路等 20+ 领域；安全攻防升级（无梯度后门注入 ASR 93–100%、12/12 植入明知故犯误导、WEAVER 不可移除后门、权重错误折叠威胁模型）。给出能力地形图与「干预阶梯 + 十道验证门禁」工程 Checklist。78 篇 arXiv 逐一核实（0 错号）+ 8 项一手网源。
+
+📅 2027-01-02 ｜ 🖼 架构图 ×4 ｜ 📄 [Markdown](weight-space-programming/report.md)
 
 ### [隐式思维链 Latent CoT](https://ckirchhoff2021.github.io/knowledge-base/models/latent-cot/report.html)
 
